@@ -10,17 +10,27 @@
 ## Быстрый старт
 
 ```powershell
-cd "C:\Users\User\Desktop\технадзор стройка\site"
+cd site
 
 # собрать index.html из фрагментов
-& "C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" build.mjs
+node build.mjs
 
 # посмотреть локально
-& "C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" serve.mjs
+node serve.mjs
 # http://127.0.0.1:4173
 ```
 
+Если `node` нет в PATH — `C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`.
+Зависимостей нет, `npm install` не нужен.
+
 Альтернатива: просто открыть `index.html` в браузере (всё встроено).
+
+## Публикация
+
+Публикуется сама: `.github/workflows/pages.yml` на каждый push в `main` собирает
+`index.html` и выкладывает его вместе с `assets/` на GitHub Pages —
+<https://sovkovod.github.io/Texnadzor/>. Источник Pages настраивается один раз:
+Settings → Pages → Source = **GitHub Actions**. Подробнее — `../README.md`.
 
 ## Структура
 

@@ -2,7 +2,8 @@
 
 Прочитай **полностью** перед любой правкой. Здесь правила, которые нельзя нарушать.
 
-Рабочая папка: `C:\Users\User\Desktop\технадзор стройка\site`
+Рабочая папка: корень репозитория `Texnadzor` (на этой машине
+`C:\Users\User\Documents\GitHub\Texnadzor`), сайт — в `site/`.
 
 ## 0. Обязательное чтение (по порядку)
 
@@ -25,16 +26,19 @@ site/serve.mjs               — локальный просмотр
 Собрать:
 
 ```powershell
-cd "C:\Users\User\Desktop\технадзор стройка\site"
-& "C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" build.mjs
+cd site
+node build.mjs
 ```
 
 Результат — `site/index.html` (один файл, CSS и JS встроены). Проверить глазами:
 
 ```powershell
-& "C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" serve.mjs
+node serve.mjs
 # http://127.0.0.1:4173
 ```
+
+Если `node` не в PATH — `C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`.
+Публикация на GitHub Pages идёт сама из `.github/workflows/pages.yml` при push в `main`.
 
 **Сборка должна проходить без ошибок после каждого твоего изменения.** Если build ругается —
 починить до сдачи задачи.

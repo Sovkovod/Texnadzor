@@ -7,9 +7,10 @@
 ## Структура
 
 ```
-технадзор стройка/
+Texnadzor/
 ├── README.md          ← этот файл
 ├── AGENTS.md          ← правила для ИИ-агентов (Harness)
+├── .github/workflows/pages.yml ← автосборка и публикация на GitHub Pages
 ├── site/              ← сайт: исходники и сборка (см. site/README.md)
 │   ├── index.html         собранная страница — генерируется, руками не править
 │   ├── build.mjs          сборка: фрагменты + CSS + JS → index.html
@@ -45,14 +46,50 @@
 ## Сборка и просмотр
 
 ```powershell
-cd "C:\Users\User\Desktop\технадзор стройка\site"
+cd site
 
 # собрать index.html
-& "C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" build.mjs
+node build.mjs
 
 # посмотреть локально (http://127.0.0.1:4173)
-& "C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" serve.mjs
+node serve.mjs
 ```
+
+Если `node` нет в PATH, он лежит внутри Harness:
+`C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe` —
+подставь этот путь вместо `node`. Зависимостей у сборки нет, `npm install` не нужен.
+
+## Публикация на GitHub Pages
+
+Сайт собирается и публикуется автоматически: workflow `.github/workflows/pages.yml`
+запускается на каждый push в `main`, выполняет `node build.mjs` и выкладывает на Pages
+готовую страницу + картинки из `site/assets`.
+
+Один раз включается источник публикации:
+
+1. Открыть <https://github.com/Sovkovod/Texnadzor/settings/pages>.
+2. **Source** → `GitHub Actions` (не «Deploy from a branch»).
+3. Готово — дальше всё делает push.
+
+Рабочий цикл:
+
+```powershell
+cd site
+node build.mjs            # пересобрать страницу из фрагментов
+cd ..
+git add -A
+git commit -m "правки"
+git push                  # через минуту сайт обновился
+```
+
+- **Адрес сайта:** <https://sovkovod.github.io/Texnadzor/>
+- **Статус сборки:** вкладка **Actions** → workflow «Публикация сайта».
+- **Перевыложить без правок:** **Actions** → «Публикация сайта» → *Run workflow*.
+- На сайт попадают только `index.html` и `assets/`. Исходники (`src/`, `docs/`,
+  `_source/`, `_backup/`) остаются в репозитории, но по адресу сайта не отдаются.
+- Пути к картинкам в странице относительные (`assets/hero/…`), поэтому подкаталог
+  `/Texnadzor/` и свой домен работают одинаково. Свой домен задаётся там же —
+  Settings → Pages → **Custom domain**.
 
 ## Порядок работы с контентом
 
