@@ -6,16 +6,17 @@
 <title>Технадзор в Казани — независимый технический надзор за стройкой дома</title>
 <meta name="description" content="Независимый технический надзор за стройкой частного дома. Выезды по этапам, отчёт со ссылкой на СП, вердикт подрядчику. Первый выезд — бесплатно. Казань и агломерация.">
 <meta name="theme-color" content="#F1F0EE">
+<meta name="color-scheme" content="only light">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Мы не строим дома. Мы проверяем тех, кто их строит.">
+<meta property="og:title" content="Строят подрядчики. Проверяем мы.">
 <meta property="og:description" content="Независимый технический надзор. Каждый вывод — со ссылкой на норму. Первый выезд бесплатно.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A2B'/%3E%3Cpath d='M9 22V13l7-4 7 4v9' fill='none' stroke='%23F1F0EE' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<!-- build: 2026-11-28 14:24 UTC -->
+<!-- build: 2026-11-28 17:03 UTC -->
 <style>
 /* ============ _tokens.css ============ */
 /* Токены дизайн-системы. Источник истины — ../../ДИЗАЙН-КОНТРАКТ.md
@@ -121,6 +122,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  /* Сайт светлый по замыслу: сообщаем браузеру, что тёмной темы нет.
+     Без этого Chrome/Edge с включённым «авто-затемнением» и мобильный
+     Chrome при системной тёмной теме сами перекрашивают страницу в чёрный. */
+  color-scheme: only light;
+  background: var(--paper);
 }
 
 body {
@@ -2961,8 +2967,8 @@ body.is-locked { overflow: hidden; }
 
     <div class="hero__grid">
       <h1 class="hero__h1" id="hero-title">
-        <span class="hero__line hero__line--1"><span class="hero__line-in">Мы не строим дома.</span></span>
-        <span class="hero__line hero__line--2"><span class="hero__line-in">Проверяем тех, кто строит.</span></span>
+        <span class="hero__line hero__line--1"><span class="hero__line-in">Строят подрядчики.</span></span>
+        <span class="hero__line hero__line--2"><span class="hero__line-in">Проверяем мы.</span></span>
       </h1>
 
       <div class="hero__aside">
