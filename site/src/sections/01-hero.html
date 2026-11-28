@@ -1,7 +1,8 @@
 <!-- 01 · ПЕРВЫЙ ЭКРАН. Двухцветный H1 в две строки, справа мелкий абзац
-     и зелёная пилюля. Ниже — дом, вырезанный по контуру, на кремовом поле:
-     стоит на линии уровня, «печатается» снизу вверх, слегка отзывается на
-     курсор параллаксом, раз в 9 с по силуэту проходит сканер «осмотра».
+     и зелёная пилюля. Ниже — фотография дома целиком (файл рендера, полный
+     кадр, без вырезания по контуру: дом с полями по краям) на кремовом поле:
+     «печатается» снизу вверх, слегка отзывается на курсор параллаксом,
+     раз в 9 с по силуэту проходит сканер «осмотра».
      Наведение на дом ничего не раскрывает — вёрстка статичная. Единственный <h1>. -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
   <div class="shell">
@@ -32,10 +33,10 @@
             <span class="house__shadow" aria-hidden="true"></span>
 
             <img class="house__img"
-               src="assets/hero/house-cut-2x.webp"
-               srcset="assets/hero/house-cut-1x.webp 660w, assets/hero/house-cut-2x.webp 1320w, assets/hero/house-cut-3x.webp 2160w"
+               src="assets/hero/house-photo-2x.webp"
+               srcset="assets/hero/house-photo-1x.webp 688w, assets/hero/house-photo-2x.webp 1376w"
                sizes="(max-width: 760px) 86vw, (max-width: 899px) 660px, (max-width: 1199px) 820px, 1080px"
-               width="1196" height="549"
+               width="1376" height="768"
                alt="Дом на осмотре: кровля, фасад и цоколь"
                decoding="async" fetchpriority="high">
 
