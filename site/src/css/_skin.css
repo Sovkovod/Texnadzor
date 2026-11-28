@@ -23,7 +23,10 @@
   line-height: 1.34;
   letter-spacing: -.018em;
   color: var(--muted);
-  text-wrap: pretty;
+  /* balance, а не pretty: абзац в 6 строк при 38 px — без него последняя строка
+     остаётся «сиротой» в два слова. Если текст когда-нибудь перевалит за 6 строк,
+     браузер откатится к обычному переносу — хуже не станет. */
+  text-wrap: balance;
 }
 .manifesto__text b {
   font-weight: 500;
