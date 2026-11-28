@@ -1,0 +1,223 @@
+/* ============================================================
+   hero-plate · дом на бумаге
+   Объект вырезан по контуру и стоит на кремовом поле без рамки.
+
+   В покое: дом «печатается» снизу вверх, линия уровня прочерчивается
+   слева направо и получает засечки, раз в 9 с по силуэту проходит
+   зелёный сканер «осмотра» (замаскирован альфой самого дома, поэтому
+   полоса видна только на пикселях дома и не висит в воздухе).
+   Параллакс: дом — 6 px, тень — в противоход 3 px, линия уровня — 2 px.
+
+   Наведение на дом ничего не раскрывает: курсор двигает только параллакс.
+   Разбор по частям (просвет, штриховка, точки контроля, выноски с нормами)
+   из первого экрана убран.
+
+   Версии: телефон и планшет — стандартная (86vw, не шире 660 px);
+   ≥900 px — 820 px; ≥1200 px — широкая, дом занимает колонку
+   (до 1080 px).
+   ============================================================ */
+
+.hero-plate .hero__art {
+  min-height: 0;
+  display: block;
+  padding-block: clamp(4px, 1.4vw, 20px);
+}
+
+.house {
+  position: relative;
+  width: 100%;
+}
+
+/* --- сцена: дом + параллакс -------------------------------- */
+.house__stage {
+  position: relative;
+  width: min(100%, 660px);
+  margin-inline: auto;
+  translate: calc(var(--mx, 0) * -6px) calc(var(--my, 0) * -4px);
+}
+
+/* дом: вырез с прозрачным фоном, «печатается» снизу вверх */
+.house__img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: house-in 1.15s var(--ease, cubic-bezier(.16, 1, .3, 1)) both;
+}
+@keyframes house-in {
+  0%   { opacity: 0; clip-path: inset(100% 0 0 0); translate: 0 clamp(12px, 1.6vw, 26px); }
+  30%  { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); translate: 0 0; }
+}
+
+/* --- сканер «осмотра» -------------------------------------- */
+.house__sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: url("assets/hero/house-cut-1x.webp");
+  mask-image: url("assets/hero/house-cut-1x.webp");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
+  animation: sweep-in .9s var(--ease, cubic-bezier(.16, 1, .3, 1)) 1s both;
+}
+.house__sweep::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  background:
+    linear-gradient(180deg, transparent 47.5%, rgba(30, 58, 43, .55) 50%, transparent 52.5%),
+    linear-gradient(180deg, transparent 20%, rgba(30, 58, 43, .12) 50%, transparent 80%);
+  translate: 0 -130%;
+  animation: house-sweep 9s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes sweep-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes house-sweep {
+  0%, 54%   { translate: 0 -130%; opacity: 0; }
+  58%       { opacity: 1; }
+  86%       { translate: 0 360%;  opacity: 1; }
+  92%, 100% { translate: 0 400%;  opacity: 0; }
+}
+.house__sweep.is-paused::before { animation-play-state: paused; }
+
+/* --- линия уровня под домом -------------------------------- */
+.house__datum {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(26, 26, 26, 0) 0%,
+    rgba(26, 26, 26, .17) 10%,
+    rgba(26, 26, 26, .17) 90%,
+    rgba(26, 26, 26, 0) 100%);
+  transform-origin: left center;
+  scale: 0 1;
+  translate: calc(var(--mx, 0) * -2px) 0;
+  animation: datum-in 1.2s var(--ease, cubic-bezier(.16, 1, .3, 1)) .2s both;
+}
+.house__datum::before,
+.house__datum::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: rgba(26, 26, 26, .24);
+  opacity: 0;
+  animation: datum-tick .5s var(--ease, cubic-bezier(.16, 1, .3, 1)) 1.05s both;
+}
+.house__datum::before { left: 10%; }
+.house__datum::after  { right: 10%; }
+@keyframes datum-in {
+  from { scale: 0 1; }
+  to   { scale: 1 1; }
+}
+@keyframes datum-tick {
+  from { opacity: 0; scale: 1 0; }
+  to   { opacity: 1; scale: 1 1; }
+}
+
+/* --- контактная тень под цоколем --------------------------- */
+.house__shadow {
+  position: absolute;
+  z-index: 1;
+  left: 6%;
+  right: 6%;
+  bottom: -1.5%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(26, 26, 26, .20), rgba(26, 26, 26, 0) 72%);
+  filter: blur(clamp(6px, .9vw, 12px));
+  translate: calc(var(--mx, 0) * 3px) calc(var(--my, 0) * 2px);
+  animation: house-shadow 1.4s var(--ease, cubic-bezier(.16, 1, .3, 1)) .1s both;
+}
+@keyframes house-shadow {
+  from { opacity: 0; scale: .72 1; }
+  to   { opacity: 1; scale: 1 1; }
+}
+
+/* --- штамп под домом -------------------------------------- */
+.plate__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: clamp(14px, 1.8vw, 24px);
+  padding-top: 0;
+  font-family: var(--font-tech, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted, #63635E);
+}
+.plate__cap-i { color: var(--ink, #1A1A1A); font-variant-numeric: tabular-nums; }
+.plate__cap-t { color: var(--ink, #1A1A1A); }
+.plate__cap-m { margin-left: auto; }
+
+/* бейдж «как проходит выезд» — круглый, в левом поле */
+.hero-plate .hero__play {
+  left: clamp(18px, 2.6vw, 34px);
+  right: auto;
+  top: calc(clamp(18px, 2.6vw, 34px) + 10px);
+  bottom: auto;
+}
+.hero-plate .hero__play-ic { width: 56px; height: 56px; }
+.hero-plate .hero__play-txt {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .hero-plate .hero__play { display: none; }
+}
+@media (max-width: 760px) {
+  .plate__cap { font-size: 9.5px; letter-spacing: .1em; }
+  .plate__cap-m { margin-left: 0; flex-basis: 100%; }
+}
+
+/* --- широкая версия ---------------------------------------
+   До 899 px — стандартная (телефон, планшет): не шире 660 px.
+   900–1199 — 820 px, с 1200 — дом занимает колонку. */
+@media (min-width: 900px) {
+  .house__stage { width: min(100%, 820px); }
+}
+@media (min-width: 1200px) {
+  .house__stage { width: min(100%, 1080px); }
+  .plate__cap {
+    font-size: 11.5px;
+    letter-spacing: .15em;
+    gap: 4px 18px;
+  }
+  .hero-plate .hero__play-ic { width: 64px; height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .house__img,
+  .house__shadow,
+  .house__datum,
+  .house__datum::before,
+  .house__datum::after { animation: none !important; }
+  .house__sweep { display: none; }
+  .house__datum { scale: none; translate: none; }
+  .house__stage,
+  .house__shadow { translate: none; }
+}

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   _skin.css — связующий слой нового стиля (2026).
+   Подключается последним перед _polish.css. Здесь только то, что не попало
+   в компоненты: манифест, сетка карточек и общие правила для секций,
+   которые ещё несут старую разметку (04–13).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. МАНИФЕСТ — крупный абзац с жирными ключевыми словами
+   -------------------------------------------------------------------------- */
+.manifesto__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: start;
+}
+.manifesto__kicker { padding-top: .6em; }
+.manifesto__text {
+  max-width: 44ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-manifest);
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: -.018em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.manifesto__text b {
+  font-weight: 500;
+  color: var(--ink);
+}
+@media (max-width: 899px) {
+  .manifesto__in { grid-template-columns: 1fr; gap: 20px; }
+  .manifesto__text { max-width: none; }
+}
+
+/* --------------------------------------------------------------------------
+   2. КАРТОЧКИ-ПРЕИМУЩЕСТВА
+   -------------------------------------------------------------------------- */
+.cards__head {
+  max-width: 720px;
+  margin: 0 auto clamp(40px, 5vw, 72px);
+  text-align: center;
+}
+.cards__title {
+  margin-top: 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+.cards__sub {
+  margin-top: clamp(16px, 1.8vw, 24px);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.cards__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.cards__item {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.2vw, 28px);
+  border-radius: var(--r);
+  background: var(--mist);
+  transition: background-color .4s var(--ease-io), transform .4s var(--ease);
+}
+.cards__item:hover { background: #D3DDDD; }
+.cards__t {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.cards__d {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(26, 26, 26, .66);
+}
+@media (max-width: 1199px) {
+  .cards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .cards__grid { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   3. ОБЩИЕ ПРАВИЛА ДЛЯ СЕКЦИЙ СО СТАРОЙ РАЗМЕТКОЙ
+   Старый стиль строился на mono-подписях, засечках и рамках. Здесь они
+   приводятся к новому языку: подписи без mono, волоски светлее, радиусы
+   мягче, заголовки — приглушённый medium.
+   -------------------------------------------------------------------------- */
+.section-index {
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.section-title {
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+.section-lead { color: var(--muted); }
+
+/* mono-шрифт старой системы не должен протекать в интерфейс */
+.section [class*="__no"],
+.section [class*="__n"],
+.section [class*="__idx"],
+.section [class*="__num"] { font-family: var(--font-text); }
+
+/* старые декоративные элементы нового стиля не несут */
+.section-rail,
+.crop::before,
+.crop::after,
+.mm-grid,
+.mmgrid { display: none !important; }
+
+/* бегущие строки и «технические» плашки выключаем */
+.ticker { display: none !important; }

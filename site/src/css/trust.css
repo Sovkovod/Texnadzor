@@ -1,0 +1,350 @@
+/* ==========================================================================
+   trust.css — секции 08–11: инженер, «почему мы», гарантии, вопросы.
+   Стиль 2026: воздух, волоски, крупная спокойная типографика.
+   ========================================================================== */
+
+/* ==================================================================
+   08 · ИНЖЕНЕР
+   ================================================================== */
+.eng__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+.eng__figure { margin: 0; }
+.eng__photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  aspect-ratio: 4 / 5;
+  padding: 24px;
+  border-radius: var(--r);
+  background: var(--cream);
+  text-align: center;
+}
+.eng__photo-cap { font-size: 13px; color: var(--muted); }
+.eng__photo-sub {
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: .8;
+}
+.eng__body { padding-top: clamp(0px, 1vw, 12px); }
+.eng__body .section-title { margin-top: 12px; }
+
+.eng__pass {
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  border-top: 1px solid var(--line);
+}
+.eng__row {
+  display: grid;
+  grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.eng__row dt {
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eng__row dd { margin: 0; font-size: 15.5px; }
+.eng__name { font-weight: 500; }
+
+.eng__cv { margin-top: clamp(22px, 2.6vw, 30px); }
+.eng__cv-head {
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eng__cv-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.eng__cv-list li:last-child { border-bottom: 1px solid var(--line); }
+
+.eng__quote {
+  margin: clamp(26px, 3vw, 36px) 0 0;
+  padding-left: clamp(16px, 2vw, 24px);
+  border-left: 2px solid var(--green);
+}
+.eng__quote p {
+  font-size: clamp(18px, 1.8vw, 23px);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+.eng__quote cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==================================================================
+   09 · ПОЧЕМУ МЫ / ЧТО ВЫ ПОЛУЧАЕТЕ
+   ================================================================== */
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 80px);
+}
+.why__t {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+.why__list { margin-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--line-2); }
+.why__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.why__list i {
+  font-style: normal;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  color: var(--muted);
+}
+.why__col .link-more { margin-top: 22px; }
+
+/* ==================================================================
+   10 · ГАРАНТИИ
+   ================================================================== */
+.guar__hook {
+  margin-top: clamp(26px, 3.6vw, 44px);
+  padding: clamp(24px, 3.4vw, 52px);
+  border-radius: var(--r);
+  background: var(--deep);
+  color: #F1F0EE;
+}
+.guar__hook-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.guar__k {
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+.guar__zero {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.guar__zero span {
+  display: block;
+  margin-top: 8px;
+  max-width: 14ch;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: var(--muted-dark);
+}
+.guar__mega {
+  margin-top: clamp(18px, 2.6vw, 30px);
+  font-family: var(--font-display);
+  font-size: clamp(29px, 4.2vw, 54px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.032em;
+}
+.guar__sub {
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: var(--fs-body);
+  color: var(--muted-dark);
+}
+.guar__cta { margin-top: clamp(20px, 2.4vw, 28px); }
+.guar__hook .btn--ghost {
+  border-color: rgba(241, 240, 238, .38);
+  color: #F1F0EE;
+}
+.guar__hook .btn--ghost:hover,
+.guar__hook .btn--ghost:focus-visible {
+  background: #F1F0EE;
+  border-color: #F1F0EE;
+  color: var(--deep);
+}
+
+.guar__list {
+  margin-top: clamp(26px, 3.6vw, 44px);
+  border-top: 1px solid var(--line-2);
+}
+.guar__row {
+  display: grid;
+  grid-template-columns: clamp(36px, 5vw, 64px) minmax(0, 260px) minmax(0, 1fr);
+  gap: 6px clamp(14px, 2.4vw, 32px);
+  align-items: baseline;
+  padding: clamp(14px, 1.9vw, 22px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.guar__n {
+  font-family: var(--font-tech);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.guar__t {
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+.guar__d { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
+/* ==================================================================
+   11 · ВОПРОСЫ (аккордеон на .faq__*)
+   ================================================================== */
+.faq__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: clamp(24px, 3.4vw, 44px);
+}
+.faq__head .section-title { margin-top: 12px; }
+.faq__count {
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.faq { border-top: 1px solid var(--line-2); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item-h { margin: 0; font-weight: inherit; }
+.faq__q {
+  display: grid;
+  grid-template-columns: clamp(28px, 4vw, 44px) minmax(0, 1fr) 34px;
+  align-items: start;
+  gap: clamp(10px, 1.6vw, 20px);
+  width: 100%;
+  padding: clamp(16px, 2vw, 24px) 0;
+  text-align: left;
+  color: inherit;
+}
+.faq__n {
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding-top: .5em;
+}
+.faq__t {
+  font-size: clamp(16.5px, 1.55vw, 20.5px);
+  font-weight: 500;
+  letter-spacing: -.012em;
+  line-height: 1.35;
+  transition: color .25s var(--ease-io);
+}
+.faq__q:hover .faq__t { color: var(--green); }
+.faq__ic {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  transition: transform .35s var(--ease), border-color .3s;
+}
+.faq__ic::before,
+.faq__ic::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.faq__ic::before { width: 11px; height: 1px; }
+.faq__ic::after { width: 1px; height: 11px; }
+.faq__item.is-open .faq__ic { transform: rotate(90deg); border-color: var(--ink); }
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease);
+}
+.faq__a > * { min-height: 0; overflow: hidden; }
+.faq__item.is-open .faq__a,
+.faq__a.is-open { grid-template-rows: 1fr; }
+.faq__a-in {
+  max-width: 68ch;
+  /* вертикальные отступы — на абзацах: padding на прямом ребёнке
+     не даёт строке схлопнуться в 0 при grid-template-rows: 0fr */
+  padding: 0 clamp(34px, 4vw, 54px) 0 clamp(38px, 6vw, 64px);
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.faq__a-in p { padding-top: 4px; }
+.faq__a-in p:last-child { padding-bottom: clamp(18px, 2.4vw, 26px); }
+.faq__a-in p + p { margin-top: 10px; }
+.faq__link { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+@supports not (grid-template-rows: 0fr) {
+  .faq__a { display: none; }
+  .faq__item.is-open .faq__a { display: block; }
+}
+.faq__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: clamp(22px, 3vw, 34px);
+}
+.faq__foot-t { font-size: 15px; color: var(--muted); }
+.faq__foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+.faq__foot-link:hover { color: var(--terra-2); }
+.faq__arrow { transition: transform .3s var(--ease); }
+.faq__foot-link:hover .faq__arrow { transform: translateX(4px); }
+
+/* без JS все ответы раскрыты (JS ставит .acc--js на контейнер) */
+.faq:not(.acc--js) .faq__a { grid-template-rows: 1fr; }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 899px) {
+  .eng__grid { grid-template-columns: 1fr; gap: 28px; }
+  .eng__photo { aspect-ratio: 4 / 3; }
+  .why__grid { grid-template-columns: 1fr; gap: 36px; }
+  .faq__head { grid-template-columns: 1fr; align-items: start; }
+  .guar__row { grid-template-columns: 30px minmax(0, 1fr); }
+  .guar__d { grid-column: 2 / -1; }
+}
+@media (max-width: 599px) {
+  .eng__row { grid-template-columns: 1fr; gap: 4px; }
+  .faq__q { grid-template-columns: 24px minmax(0, 1fr) 30px; }
+  .faq__a-in { padding-left: 34px; }
+}

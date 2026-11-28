@@ -1,0 +1,52 @@
+<!-- 00 · ШАПКА. Лого-текст слева, меню по центру с тонкими разделителями,
+     тёмно-зелёная пилюля справа. Прозрачная над первым экраном, при скролле —
+     светлая плашка с волоском. Мобильно (<900px) — бургер и полноэкранное меню.
+     Поведение: src/js/header.js -->
+<header class="hdr" data-hdr>
+  <div class="hdr__in shell">
+    <a class="hdr__logo" href="#hero" aria-label="Технадзор в Казани — в начало страницы">
+      <span class="hdr__logo-txt"><b>Технадзор</b><span>Казань · независимый надзор</span></span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#house"><span class="hdr__nav-num">01</span>Надзор</a></li>
+        <li><a href="#process"><span class="hdr__nav-num">02</span>Как работаем</a></li>
+        <li><a href="#cases"><span class="hdr__nav-num">03</span>Кейсы</a></li>
+        <li><a href="#pricing"><span class="hdr__nav-num">04</span>Тарифы</a></li>
+        <li><a href="#faq"><span class="hdr__nav-num">05</span>Вопросы</a></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__side">
+      <div class="hdr__tel-wrap">
+        <a class="hdr__tel" href="tel:+78430000000">+7 843 000-00-00</a>
+        <span class="hdr__tel-note">пн–сб, 9:00–20:00</span>
+      </div>
+      <a class="btn btn--acid btn--sm hdr__cta" href="#contact">Бесплатный выезд</a>
+      <button class="hdr__burger" type="button" data-burger aria-controls="hdr-menu" aria-expanded="false" aria-label="Открыть меню">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hdr__menu" id="hdr-menu" data-menu aria-hidden="true">
+    <div class="shell hdr__menu-in">
+      <nav aria-label="Меню разделов">
+        <ul class="hdr__menu-list">
+          <li><a href="#house"><span class="hdr__menu-num">01</span><span>Надзор</span></a></li>
+          <li><a href="#process"><span class="hdr__menu-num">02</span><span>Как работаем</span></a></li>
+          <li><a href="#cases"><span class="hdr__menu-num">03</span><span>Кейсы</span></a></li>
+          <li><a href="#pricing"><span class="hdr__menu-num">04</span><span>Тарифы</span></a></li>
+          <li><a href="#faq"><span class="hdr__menu-num">05</span><span>Вопросы</span></a></li>
+        </ul>
+      </nav>
+      <div class="hdr__menu-foot">
+        <a class="hdr__menu-tel" href="tel:+78430000000">+7 843 000-00-00</a>
+        <a class="btn btn--acid" href="#contact"><span>Бесплатный выезд</span></a>
+        <span class="hdr__menu-meta">Независимый технический надзор · Казань</span>
+      </div>
+    </div>
+  </div>
+</header>

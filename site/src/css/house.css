@@ -1,0 +1,243 @@
+/* ==========================================================================
+   02 / «О продукте» — разрез дома и спецификация слоёв.
+   Состав: слева кремовая панель с листом, справа — двухцветный заголовок,
+   абзац, терракотовая ссылка и карточка спецификации из пяти строк (сдвинута
+   вправо и вниз — намеренная асимметрия композиции).
+   Логика слоёв — js/house.js. Без JS весь разрез виден в полную силу.
+   ========================================================================== */
+
+.house__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+/* ---------- панель с листом ---------- */
+.house__media {
+  background: var(--cream);
+  border-radius: var(--r);
+  padding: clamp(16px, 2vw, 28px);
+}
+.house__figure { display: block; }
+.house__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+.house__deco { opacity: .9; }
+.house__axis { stroke-dasharray: 10 4 2 4; stroke-dashoffset: 0; opacity: .35; }
+
+/* слои разреза */
+.house__lyr { transition: opacity .3s var(--ease-io); }
+.house--interactive .house__lyr { opacity: .22; }
+.house--interactive .house__lyr.is-on { opacity: 1; }
+
+/* подсветка активного слоя */
+.house__wash {
+  fill: rgba(30, 58, 43, .1);
+  stroke: none;
+  opacity: 0;
+  transition: opacity .3s var(--ease-io);
+}
+.house--interactive .house__lyr.is-on .house__wash { opacity: 1; }
+
+/* подписи на чертеже */
+.house__lbl {
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: .05em;
+  fill: var(--ink);
+  stroke: none;
+}
+.house__dim {
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  fill: var(--muted);
+  stroke: none;
+}
+.house__node { fill: var(--ink); stroke: none; }
+.house__leader { stroke: currentColor; stroke-width: .9; fill: none; opacity: .7; }
+.house__dash { stroke-dasharray: 6 3; opacity: .55; }
+.house__plate { fill: var(--paper-3); stroke: currentColor; stroke-width: .8; }
+
+/* прорисовка листа «плоттером» — один раз, при появлении в вьюпорте */
+.house__lyr-in [data-draw] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.1s var(--ease);
+}
+.house--interactive:not(.house--drawn) .house__lyr-in [data-draw] {
+  stroke-dashoffset: var(--len, 0);
+}
+.house--interactive:not(.house--drawn) .house__lyr-in > :not([data-draw]) {
+  opacity: 0;
+  transition: opacity .5s linear .5s;
+}
+
+/* ---------- основная надпись под чертежом ---------- */
+.house__sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr) auto;
+  gap: 0;
+  margin-top: clamp(14px, 1.8vw, 22px);
+  padding-top: clamp(10px, 1.4vw, 14px);
+  border-top: 1px solid rgba(26, 26, 26, .18);
+}
+.house__sheet-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 12px;
+  border-left: 1px solid rgba(26, 26, 26, .14);
+  min-width: 0;
+}
+.house__sheet-cell:first-child { padding-left: 0; border-left: 0; }
+.house__sheet-cell i {
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.house__sheet-cell b {
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.house__sheet-cell--bar { justify-content: flex-end; padding-right: 0; border-left: 0; }
+.house__scalebar {
+  display: block;
+  width: 74px;
+  height: 7px;
+  border: 0;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 0 / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 0 / 1px 100% no-repeat;
+  opacity: .5;
+}
+
+/* ---------- правая колонка ---------- */
+.house__side { padding-top: clamp(0px, 1.6vw, 24px); }
+.house__side .section-title { margin-top: 0; }
+.house__side .section-lead { max-width: 34ch; }
+.house__side .link-more { margin-top: var(--sp-5); }
+
+/* ---------- карточка спецификации ---------- */
+.house__spec {
+  margin-top: clamp(28px, 4vw, 52px);
+  margin-left: clamp(0px, 3vw, 44px);
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: var(--r);
+  background: var(--paper-3);
+}
+.house__spec-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+}
+.house__spec-hint {
+  font-size: 11px;
+  letter-spacing: .02em;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--muted);
+}
+.house__rows { border-top: 1px solid var(--line); }
+.house__row { border-bottom: 1px solid var(--line); }
+.house__row-btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "no name norm"
+    "no text text";
+  align-items: baseline;
+  gap: 2px 14px;
+  width: 100%;
+  padding: 13px 8px 15px;
+  text-align: left;
+  border-radius: 8px;
+  transition: background-color .25s var(--ease-io);
+}
+.house__row-btn:hover { background: rgba(30, 58, 43, .045); }
+.house__row-no {
+  grid-area: no;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding-top: 4px;
+}
+.house__row-name {
+  grid-area: name;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: color .25s var(--ease-io);
+}
+.house__row-norm {
+  grid-area: norm;
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  letter-spacing: .03em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.house__row-text {
+  grid-area: text;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 46ch;
+}
+.house__row.is-on .house__row-name { color: var(--green); }
+.house__row.is-on .house__row-btn { background: rgba(30, 58, 43, .05); }
+
+/* ---------- финал секции ---------- */
+.house__outro { margin-top: clamp(40px, 6vw, 88px); }
+.house__outro-big {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.24;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.house__outro-line {
+  margin-top: 14px;
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width: 999px) {
+  .house__grid { grid-template-columns: 1fr; gap: 28px; }
+  .house__spec { margin-left: 0; }
+  .house__side { padding-top: 0; }
+  .house__outro { max-width: none; }
+}
+@media (max-width: 559px) {
+  .house__spec { padding: 14px 12px; }
+  .house__sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 0; }
+  .house__sheet-cell--bar { display: none; }
+  .house__spec-hint { display: none; }
+  .house__row-btn { padding: 12px 6px 14px; }
+  .house__row-text { font-size: 13px; }
+}

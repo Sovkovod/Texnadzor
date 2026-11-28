@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стайлгайд — Технадзор · стиль 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Стайлгайд читает те же файлы, что и сборка. В index.html он НЕ входит. -->
+<link rel="stylesheet" href="src/css/_tokens.css">
+<link rel="stylesheet" href="src/css/_base.css">
+<link rel="stylesheet" href="src/css/_components.css">
+<link rel="stylesheet" href="src/css/_skin.css">
+<style>
+  .sg { padding-block: 48px; }
+  .sg__h { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .sg__row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+  .sg__sw { flex: 1 1 150px; min-width: 150px; }
+  .sg__chip { height: 84px; border-radius: var(--r-sm); border: 1px solid var(--line); }
+  .sg__name { margin-top: 8px; font-size: 13px; }
+  .sg__hex { font-family: var(--font-tech); font-size: 11px; color: var(--muted); }
+  .sg__type { display: grid; gap: 10px; margin-bottom: 40px; }
+  .sg__type b { font-weight: 500; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div class="shell sg">
+
+  <p class="label">Дизайн-система · редакция 2026</p>
+  <h1 style="font-size: clamp(30px, 4vw, 48px); font-weight: 500; letter-spacing: -.03em; margin: 14px 0 40px;">
+    Стайлгайд
+  </h1>
+
+  <p class="sg__h">Палитра</p>
+  <div class="sg__row">
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--paper)"></div><p class="sg__name">Фон страницы</p><p class="sg__hex">--paper #F1F0EE</p></div>
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--cream)"></div><p class="sg__name">Кремовая подложка</p><p class="sg__hex">--cream #EFEBE4</p></div>
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--mist)"></div><p class="sg__name">Карточки</p><p class="sg__hex">--mist #DCE4E4</p></div>
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--ink)"></div><p class="sg__name">Текст и заголовки</p><p class="sg__hex">--ink #1A1A1A</p></div>
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--green)"></div><p class="sg__name">Кнопки и акценты</p><p class="sg__hex">--green #1E3A2B</p></div>
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--terra)"></div><p class="sg__name">Мелкие ссылки</p><p class="sg__hex">--terra #D97B3F</p></div>
+    <div class="sg__sw"><div class="sg__chip" style="background: var(--muted)"></div><p class="sg__name">Второстепенный текст</p><p class="sg__hex">--muted #63635E</p></div>
+  </div>
+
+  <p class="sg__h">Типографика · Onest</p>
+  <div class="sg__type">
+    <p style="font-size: var(--fs-h1); font-weight: 500; line-height: 1.04; letter-spacing: -.035em;">Мы не строим дома.</p>
+    <p style="font-size: var(--fs-h1); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; color: var(--muted);">Проверяем тех, кто строит.</p>
+    <p style="font-size: var(--fs-h2); font-weight: 500; letter-spacing: -.025em;">H2 · Дом нельзя проверить по фасаду</p>
+    <p style="font-size: var(--fs-manifest); line-height: 1.34; letter-spacing: -.018em; color: var(--muted);">Манифест: проверяем <b style="color: var(--ink); font-weight: 500;">узлы, геометрию и материалы</b> до того, как их закроет отделка.</p>
+    <p style="font-size: var(--fs-body); color: var(--muted); max-width: 56ch;">Основной текст. Одна мысль — одно предложение. Без пафоса и «команды профессионалов с многолетним опытом».</p>
+    <p class="label">Лейбл · 12 px · uppercase · +8 %</p>
+  </div>
+
+  <p class="sg__h">Кнопки и ссылки</p>
+  <div class="sg__row" style="align-items: center;">
+    <a class="btn btn--acid" href="#0">Бесплатный выезд</a>
+    <a class="btn btn--ghost" href="#0">Контурная</a>
+    <a class="btn btn--dark" href="#0">Тёмная</a>
+    <a class="btn btn--acid btn--sm" href="#0">Пилюля в шапке</a>
+    <a class="link-more" href="#0" style="margin-top: 0;">Все пять слоёв</a>
+    <a class="link-u" href="#0">Ссылка с линией</a>
+  </div>
+
+  <p class="sg__h">Карточки и метки</p>
+  <div class="sg__row" style="align-items: stretch;">
+    <div class="card" style="flex: 1 1 260px;">
+      <p style="font-size: 19px; font-weight: 500; letter-spacing: -.012em;">Независимость от подрядчика</p>
+      <p style="margin-top: 12px; font-size: 14px; line-height: 1.55; color: rgba(26,26,26,.66);">Наш гонорар не зависит от сметы. Проверяем то, что видим на объекте.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+      <span class="stamp stamp--ok">Принято</span>
+      <span class="stamp stamp--no">Переделать</span>
+      <span class="badge"><span>Первый выезд — бесплатно</span></span>
+    </div>
+  </div>
+
+  <p class="sg__h">Поля формы</p>
+  <div style="max-width: 420px;">
+    <div class="field">
+      <label class="field__label" for="sg-1">Телефон</label>
+      <input class="field__input" id="sg-1" placeholder="+7 ___ ___-__-__">
+      <span class="field__msg">Ошибка — под полем, коротко и по-русски</span>
+    </div>
+  </div>
+
+  <p class="sg__h">Тёмный блок</p>
+  <div class="on-dark" style="background: var(--deep); border-radius: var(--r); padding: 32px;">
+    <p class="label">Гарантии</p>
+    <p style="margin-top: 12px; font-size: clamp(26px, 3vw, 40px); font-weight: 500; letter-spacing: -.03em;">Первый выезд — бесплатно</p>
+    <p style="margin-top: 10px; color: var(--muted-dark); max-width: 44ch;">Сначала смотрите, как мы работаем. Платите, если понравилось.</p>
+    <a class="btn btn--ghost" href="#0" style="margin-top: 20px;">Записаться на выезд</a>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!-- 06 · КЕЙСЫ. Три истории по формуле: поймали до закрытия узла → исправили за N ₽.
+     Иллюстрации — inline SVG-схемы узлов (чертёжная манера, без фотостоков).
+     Текст — KONTENT.md §06. -->
+<section id="cases" class="section cases" aria-labelledby="cs-h">
+  <div class="shell">
+    <header class="cases__head">
+      <div>
+        <p class="label">Кейсы</p>
+        <h2 class="section-title" id="cs-h">
+          <span class="tw"><span>Поймали до закрытия —</span> <span class="gray">дом стоит.</span></span>
+        </h2>
+      </div>
+      <p class="cases__lead">Нашли дефект до закрытия узла → исправили за N ₽ → переплаты не случилось.</p>
+    </header>
+
+    <div class="cases__list">
+
+      <!-- Кейс 01 · ФУНДАМЕНТ -->
+      <article class="case reveal">
+        <figure class="case__fig">
+          <div class="case__frame">
+            <svg class="case__svg" viewBox="0 0 440 330" role="img" aria-labelledby="cs1-t">
+              <title id="cs1-t">Схема узла: план фундаментной плиты 10 на 12 метров, 8 стержней вместо 12, без усиления в пролёте</title>
+              <rect class="mmgrid" width="440" height="330" fill="url(#cs1g)"/>
+              <defs>
+                <pattern id="cs1g" width="13" height="13" patternUnits="userSpaceOnUse">
+                  <path d="M13 0H0V13" fill="none" stroke="currentColor"/>
+                </pattern>
+              </defs>
+
+              <rect class="ln thick" x="70" y="70" width="250" height="200"/>
+              <path class="ln hair dash" d="M70 110H320M70 170H320M70 230H320"/>
+              <path class="ln hair" d="M70 70V270M92.7 70V270M115.5 70V270M138.2 70V270M251.8 70V270M274.5 70V270M297.3 70V270M320 70V270"/>
+              <path class="ln bad dash" d="M160.9 70V270M183.6 70V270M206.4 70V270M229.1 70V270"/>
+
+              <path class="ln hair" d="M160.9 64V52H229.1V64"/>
+              <path class="ln hair" d="M195 52V44"/>
+              <text class="ann ann--acc" x="195" y="36" text-anchor="middle">8 стержней вместо 12</text>
+
+              <path class="ln hair" d="M229.1 190H332"/>
+              <text class="ann" x="338" y="186">без усиления</text>
+              <text class="ann" x="338" y="200">в пролёте</text>
+
+              <path class="ln hair" d="M52 70V270M44 70H70M44 270H70"/>
+              <path class="ln" d="M47 76L57 64M47 264L57 276"/>
+              <text class="dim" x="40" y="170" text-anchor="middle" transform="rotate(-90 40 170)">10 000</text>
+              <path class="ln hair" d="M70 286H320M70 278V294M320 278V294"/>
+              <path class="ln" d="M76 281L64 291M314 281L326 291"/>
+              <text class="dim" x="195" y="306" text-anchor="middle">12 000</text>
+
+              <circle class="ln" cx="340" cy="70" r="9"/>
+              <text class="dim" x="340" y="74" text-anchor="middle">А</text>
+
+              <text class="ann" x="70" y="36">план плиты</text>
+              <text class="dim" x="70" y="322">СП 63.13330</text>
+              <text class="dim" x="420" y="322" text-anchor="end">М 1:50</text>
+            </svg>
+          </div>
+          <figcaption class="case__cap"><span>Схема узла</span><span>М 1:50</span></figcaption>
+        </figure>
+
+        <div class="case__body">
+          <p class="case__tag">Фундамент · СП 63.13330</p>
+          <h3 class="case__t">Плита 10×12</h3>
+          <p class="case__d">Вместо 12 стержней — 8, без усиления в пролёте. Поймали до заливки.</p>
+
+          <div class="case__calc">
+            <div class="case__price">
+              <span class="case__k">сейчас</span>
+              <span class="case__v">42 000 ₽</span>
+              <span class="case__n">Переделали</span>
+            </div>
+            <div class="case__price case__price--later">
+              <span class="case__k">потом</span>
+              <span class="case__v">от 480 000 ₽</span>
+              <span class="case__n">После заливки — трещины на всю жизнь</span>
+            </div>
+          </div>
+
+          <p class="case__note">Стоимость исправления — по смете подрядчика, не наша выручка.</p>
+        </div>
+      </article>
+
+      <!-- Кейс 02 · КРОВЛЯ -->
+      <article class="case reveal">
+        <figure class="case__fig">
+          <div class="case__frame">
+            <svg class="case__svg" viewBox="0 0 440 330" role="img" aria-labelledby="cs2-t">
+              <title id="cs2-t">Схема узла: разрез кровли по стропилу — обрешётка 600 мм, вентзазор 0 мм, плёнка уложена наизнанку</title>
+              <rect class="mmgrid" width="440" height="330" fill="url(#cs2g)"/>
+              <defs>
+                <pattern id="cs2g" width="13" height="13" patternUnits="userSpaceOnUse">
+                  <path d="M13 0H0V13" fill="none" stroke="currentColor"/>
+                </pattern>
+              </defs>
+
+              <path class="ln thick" d="M60 96l15-8l15 8l15-8l15 8l15-8l15 8l15-8l15 8l15-8l15 8l15-8l15 8l15-8l15 8l15-8l15 8"/>
+              <path class="ln thick" d="M75 96h10v14H75zM130 96h10v14h-10zM185 96h10v14h-10zM240 96h10v14h-10zM285 96h10v14h-10z"/>
+              <path class="ln bad dash thick" d="M60 110H300"/>
+              <circle class="ln bad" cx="250" cy="110" r="7"/>
+              <rect class="ln thick" x="60" y="110" width="240" height="42"/>
+              <path class="ln hair" d="M60 152l14-14M88 152l14-14M116 152l14-14M144 152l14-14M172 152l14-14M200 152l14-14M228 152l14-14M256 152l14-14M284 152l6-6"/>
+
+              <path class="ln hair dash" d="M80 152V180M135 152V180M190 152V180M245 152V180M290 152V180"/>
+              <path class="ln hair" d="M80 180H290M80 172V188M135 172V188M190 172V188M245 172V188M290 172V188"/>
+              <text class="dim" x="107" y="200" text-anchor="middle">600</text>
+              <text class="dim" x="267" y="200" text-anchor="middle">600</text>
+
+              <path class="ln bad" d="M250 103V68"/>
+              <text class="ann ann--acc" x="250" y="58" text-anchor="middle">вентзазор 0 мм</text>
+
+              <text class="ann" x="308" y="94">металлочерепица</text>
+              <text class="ann" x="308" y="112">обрешётка 600 мм</text>
+              <path class="ln hair" d="M300 110H304"/>
+              <text class="ann ann--acc" x="308" y="134">плёнка — изнанку</text>
+              <path class="ln hair" d="M300 110L304 128"/>
+              <text class="ann" x="308" y="156">стропило</text>
+              <path class="ln hair" d="M300 146H304"/>
+
+              <text class="ann" x="60" y="34">разрез по стропилу</text>
+              <text class="dim" x="60" y="322">СП 17.13330</text>
+              <text class="dim" x="420" y="322" text-anchor="end">М 1:10</text>
+            </svg>
+          </div>
+          <figcaption class="case__cap"><span>Схема узла</span><span>М 1:10</span></figcaption>
+        </figure>
+
+        <div class="case__body">
+          <p class="case__tag">Кровля · СП 17.13330</p>
+          <h3 class="case__t">Обрешётка 600 мм</h3>
+          <p class="case__d">Под металлочерепицу, вентзазор 0 мм, плёнка уложена наизнанку. Поймали до закрытия узла.</p>
+
+          <div class="case__calc">
+            <div class="case__price">
+              <span class="case__k">сейчас</span>
+              <span class="case__v">18 500 ₽</span>
+              <span class="case__n">Переделали</span>
+            </div>
+            <div class="case__price case__price--later">
+              <span class="case__k">потом</span>
+              <span class="case__v">от 250 000 ₽</span>
+              <span class="case__n">Через 3–4 года — конденсат и гниющая стропилка</span>
+            </div>
+          </div>
+
+          <p class="case__note">Стоимость исправления — по смете подрядчика, не наша выручка.</p>
+        </div>
+      </article>
+
+      <!-- Кейс 03 · ИНЖЕНЕРНЫЕ СЕТИ -->
+      <article class="case reveal">
+        <figure class="case__fig">
+          <div class="case__frame">
+            <svg class="case__svg" viewBox="0 0 440 330" role="img" aria-labelledby="cs3-t">
+              <title id="cs3-t">Схема узла: разрез канализационного выпуска под стяжкой — уклон 8 мм/м вместо 20–30 мм/м, обратная засыпка песком</title>
+              <rect class="mmgrid" width="440" height="330" fill="url(#cs3g)"/>
+              <defs>
+                <pattern id="cs3g" width="13" height="13" patternUnits="userSpaceOnUse">
+                  <path d="M13 0H0V13" fill="none" stroke="currentColor"/>
+                </pattern>
+              </defs>
+
+              <rect class="ln thick" x="60" y="90" width="320" height="18"/>
+              <text class="ann" x="62" y="80">стяжка</text>
+
+              <path class="ln thick" d="M60 150L380 176M60 172L380 198"/>
+              <path class="ln thick" d="M150 157.3V179.3M240 164.6V186.6M330 171.9V193.9"/>
+              <text class="ann" x="62" y="138">труба канализации</text>
+
+              <path class="ln thick" d="M60 172L380 198L380 270L60 270Z"/>
+              <path class="ln hair" d="M60 240l30-30M110 270l60-60M180 270l60-60M250 270l60-60M320 270l60-60M380 270l-8-8"/>
+              <text class="ann" x="74" y="258">засыпка песком</text>
+
+              <path class="ln hair dash" d="M60 150H380V176"/>
+              <path class="ln" d="M374 168L386 158M374 184L386 174"/>
+              <text class="ann ann--acc" x="388" y="172">8 мм/м</text>
+
+              <circle class="ln" cx="410" cy="90" r="9"/>
+              <text class="dim" x="410" y="94" text-anchor="middle">А</text>
+
+              <text class="ann" x="60" y="40">разрез по выпуску</text>
+              <text class="dim" x="60" y="304">уклон <tspan class="bad-t">8 мм/м</tspan> вместо нормы 20–30 мм/м</text>
+              <text class="dim" x="60" y="322">СП 30.13330</text>
+              <text class="dim" x="420" y="322" text-anchor="end">М 1:20</text>
+            </svg>
+          </div>
+          <figcaption class="case__cap"><span>Схема узла</span><span>М 1:20</span></figcaption>
+        </figure>
+
+        <div class="case__body">
+          <p class="case__tag">Инженерные сети · СП 30.13330</p>
+          <h3 class="case__t">Уклон 8 мм/м</h3>
+          <p class="case__d">Вместо 20–30 мм/м засыпали бы песком. Поймали до стяжки.</p>
+
+          <div class="case__calc">
+            <div class="case__price">
+              <span class="case__k">сейчас</span>
+              <span class="case__v">12 400 ₽</span>
+              <span class="case__n">Переложили до стяжки</span>
+            </div>
+            <div class="case__price case__price--later">
+              <span class="case__k">потом</span>
+              <span class="case__v">от 180 000 ₽</span>
+              <span class="case__n">После стяжки — вскрытие полов</span>
+            </div>
+          </div>
+
+          <p class="case__note">Стоимость исправления — по смете подрядчика, не наша выручка.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+/* ==========================================================================
+   _polish.css — финальный слой. Подключается ПОСЛЕДНИМ.
+   Только глобальные штрихи: печать, переносы в заголовках, сглаживание
+   волосков на Retina. Ничего чужого не переопределяем.
+   ========================================================================== */
+
+/* «сирота» в заголовках: последняя строка не короче двух слов */
+.section-title,
+.hero__h1,
+.case__t,
+.proc__t,
+.guar__mega,
+.cards__t,
+.roles__name { text-wrap: balance; }
+
+/* волоски на дробном DPR не расплываются */
+@media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi) {
+  .price__row,
+  .proc__step,
+  .guar__row,
+  .roles__item,
+  .why__list li,
+  .eng__row { border-bottom-width: .75px; }
+}
+
+/* печать: навигация и липкая шапка не нужны, ссылки — с адресом */
+@media print {
+  .hdr,
+  .hero__play { display: none !important; }
+  .section { break-inside: avoid; padding-block: 32px; }
+  body { background: #fff; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #666; }
+}

@@ -1,0 +1,91 @@
+<!-- 01 · ПЕРВЫЙ ЭКРАН. Двухцветный H1 в две строки, справа мелкий абзац
+     и зелёная пилюля. Ниже — дом, вырезанный по контуру, на кремовом поле:
+     стоит на линии уровня, «печатается» снизу вверх, слегка отзывается на
+     курсор параллаксом, раз в 9 с по силуэту проходит сканер «осмотра».
+     Наведение на дом ничего не раскрывает — вёрстка статичная. Единственный <h1>. -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="shell">
+    <p class="label hero__kicker">Независимый технадзор · Казань</p>
+
+    <div class="hero__grid">
+      <h1 class="hero__h1" id="hero-title">
+        <span class="hero__line hero__line--1"><span class="hero__line-in">Мы не строим дома.</span></span>
+        <span class="hero__line hero__line--2"><span class="hero__line-in">Проверяем тех, кто строит.</span></span>
+      </h1>
+
+      <div class="hero__aside">
+        <p class="hero__lead">Смотрим то, что скроется под отделкой: узлы, геометрию, нормы. Каждый вывод — со ссылкой на СП.</p>
+        <div class="hero__cta">
+          <a class="btn btn--acid" href="#contact">Бесплатный выезд</a>
+        </div>
+        <div class="badge hero__badge">
+          <span>Первый выезд — бесплатно</span>
+          <span class="badge__note">осмотр в течение 24 часов</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero__visual hero-plate" data-house>
+      <div class="hero__art">
+        <div class="house">
+          <div class="house__stage">
+            <span class="house__shadow" aria-hidden="true"></span>
+
+            <img class="house__img"
+               src="assets/hero/house-cut-2x.webp"
+               srcset="assets/hero/house-cut-1x.webp 660w, assets/hero/house-cut-2x.webp 1320w, assets/hero/house-cut-3x.webp 2160w"
+               sizes="(max-width: 760px) 86vw, (max-width: 899px) 660px, (max-width: 1199px) 820px, 1080px"
+               width="1196" height="549"
+               alt="Дом на осмотре: кровля, фасад и цоколь"
+               decoding="async" fetchpriority="high">
+
+            <!-- сканер «осмотра»: полоса света, обрезанная по силуэту дома -->
+            <span class="house__sweep" aria-hidden="true"></span>
+          </div>
+
+          <span class="house__datum" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <figcaption class="plate__cap">
+        <span class="plate__cap-i">01</span>
+        <span class="plate__cap-t">Фотофиксация объекта</span>
+        <span class="plate__cap-m">кровля · фасад · цоколь</span>
+      </figcaption>
+
+      <a class="hero__play" href="#process">
+        <span class="hero__play-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.2v11.6L13.6 8 3 2.2Z"/></svg>
+        </span>
+        <span class="hero__play-txt">Как проходит выезд</span>
+      </a>
+    </figure>
+
+    <div class="hero__stats-wrap">
+      <ul class="hero__stats">
+        <li class="hero__stat">
+          <span class="hero__stat-n"><span class="num" data-count="5">5</span></span>
+          <span class="hero__stat-l">этапов контроля</span>
+        </li>
+        <li class="hero__stat">
+          <span class="hero__stat-n">
+            <span class="num" data-count="25">25</span><span class="hero__stat-dash" aria-hidden="true">–</span><span class="num" data-count="40" data-dur="1500">40</span>
+          </span>
+          <span class="hero__stat-l">пунктов в чек-листе</span>
+        </li>
+        <li class="hero__stat">
+          <span class="hero__stat-n">
+            <span class="num" data-count="8">8</span><span class="hero__stat-dash" aria-hidden="true">–</span><span class="num" data-count="10" data-dur="1500">10</span>
+          </span>
+          <span class="hero__stat-l">выездов за стройку</span>
+        </li>
+        <li class="hero__stat">
+          <span class="hero__stat-n">
+            <span class="num" data-count="2">2</span><span class="hero__stat-dash" aria-hidden="true">/</span><span class="num" data-count="5" data-dur="1500">5</span>
+          </span>
+          <span class="hero__stat-l">лет гарантии на работы / на дом</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,108 @@
+<!-- 12 / ЗАЯВКА — тёмная секция. Форма бесплатного выезда, валидация и панель успеха
+     работают на form.js; сетевых запросов нет. Источник текста: KONTENT.md §12.
+     Владелец: conversion. -->
+<section id="contact" class="section section--dark form-sec" aria-labelledby="form-h">
+  <div class="shell">
+    <div class="g12 form-sec__grid">
+      <div class="form-sec__intro">
+        <p class="label">Заявка</p>
+        <h2 class="section-title form-sec__title" id="form-h">
+          <span class="tw"><span>Получить</span> <span class="gray">бесплатный выезд.</span></span>
+        </h2>
+        <p class="section-lead">Осмотр в течение 24 часов. Заявка ни к чему не обязывает.</p>
+
+        <dl class="form-sec__facts">
+          <div class="form-sec__fact">
+            <dt>Осмотр</dt>
+            <dd>в течение 24 часов</dd>
+          </div>
+          <div class="form-sec__fact">
+            <dt>Первый выезд</dt>
+            <dd>0 ₽</dd>
+          </div>
+          <div class="form-sec__fact">
+            <dt>Срочно</dt>
+            <dd><a href="tel:+78430000000">+7 843 000-00-00</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="form-sec__panel">
+        <form class="form" id="lead-form" novalidate>
+          <div class="form__row form__row--two">
+            <div class="field form__field">
+              <label class="field__label" for="lead-name">Имя</label>
+              <input class="field__input" id="lead-name" name="name" type="text" placeholder="Как к вам обращаться"
+                     autocomplete="name" required aria-describedby="err-name">
+              <span class="field__msg" id="err-name" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field form__field">
+              <label class="field__label" for="lead-phone">Телефон</label>
+              <input class="field__input" id="lead-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"
+                     autocomplete="tel" required aria-describedby="err-phone">
+              <span class="field__msg" id="err-phone" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field form__field">
+            <label class="field__label" for="lead-address">Адрес объекта</label>
+            <input class="field__input" id="lead-address" name="address" type="text" placeholder="Казань, ул. ..."
+                   autocomplete="street-address" required aria-describedby="err-address">
+            <span class="field__msg" id="err-address" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field form__field form__field--file">
+            <span class="field__label" id="photo-label">Фото объекта · необязательно</span>
+            <input class="form__file-input" type="file" id="lead-photo" name="photo"
+                   accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif"
+                   multiple tabindex="-1" aria-hidden="true">
+            <button class="form__drop" type="button" id="dropzone" aria-describedby="file-hint err-file">
+              <span class="form__drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
+                  <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>
+                </svg>
+              </span>
+              <span class="form__drop-text">Перетащите фото или выберите файл</span>
+              <span class="form__drop-hint" id="file-hint">JPG / PNG / HEIC · до 15 МБ</span>
+            </button>
+            <ul class="form__files" id="file-list" aria-live="polite"></ul>
+            <span class="field__msg" id="err-file" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form__meta">
+            <p class="form__region" id="region-badge">
+              <span class="form__region-dot" aria-hidden="true"></span>
+              <span class="form__region-text" id="region-text">Регион не определён</span>
+            </p>
+            <p class="form__meta-note" aria-hidden="true">Определяется по часовому поясу · без IP-запросов</p>
+          </div>
+
+          <div class="form__consent-row">
+            <div class="form__consent">
+              <input class="form__check" type="checkbox" id="lead-consent" name="consent" required aria-describedby="err-consent">
+              <label class="form__consent-label" for="lead-consent">Согласен на обработку персональных данных</label>
+              <a class="link-u form__policy" href="#policy">Политика конфиденциальности</a>
+            </div>
+            <span class="field__msg" id="err-consent" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button class="btn btn--acid btn--block form__submit" type="submit" id="lead-submit">
+            <span class="form__submit-text">Получить бесплатный выезд</span>
+            <span class="form__spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="form__progress" id="form-progress" aria-hidden="true"><span></span></div>
+          <p class="form__status" id="send-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="form__success" id="form-success" tabindex="-1" hidden>
+          <p class="form__success-stamp">ПРИНЯТО</p>
+          <h3 class="form__success-title">Заявка принята. Свяжемся в течение рабочего дня.</h3>
+          <p class="form__success-note">Если срочно — позвоните: <a href="tel:+78430000000">+7 843 000-00-00</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

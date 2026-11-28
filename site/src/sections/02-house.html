@@ -1,0 +1,269 @@
+<!-- ==========================================================================
+     02 / О ПРОДУКТЕ — «Дом нельзя проверить по фасаду».
+     Слева кремовая панель с разрезом 1—1 и основной надписью, справа —
+     двухцветный заголовок, абзац и ссылка; ниже справа, со сдвигом, —
+     карточка спецификации из пяти слоёв. Наведение, фокус с клавиатуры или
+     клик по строке подсвечивают слой на чертеже.
+
+     Классы для js/house.js сохраняются: .house__lyr, .house__lyr-in,
+     .house__row, [data-house-go], [data-draw], .house__figure.
+     ========================================================================== -->
+<section id="house" class="section house" aria-labelledby="house-title">
+  <div class="shell house__grid">
+
+    <div class="house__media">
+      <figure class="house__figure">
+        <svg class="house__svg" viewBox="0 0 640 780" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-labelledby="house-svg-title" aria-describedby="house-svg-desc">
+          <title id="house-svg-title">Разрез 1—1: кровля, утеплитель и мембраны, каркас и кладка, коммуникации, фундамент</title>
+          <desc id="house-svg-desc">Чертёж вертикального разреза дома с размерными линиями
+            и выносками на нормы. Пять слоёв соответствуют пунктам спецификации рядом:
+            01 кровля, 02 утеплитель и мембраны, 03 каркас и кладка, 04 коммуникации, 05 фундамент.</desc>
+
+          <defs>
+            <pattern id="hh-grid-s" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M0 0h20v20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".07"/>
+            </pattern>
+            <pattern id="hh-grid-l" width="100" height="100" patternUnits="userSpaceOnUse">
+              <path d="M0 0h100v100" fill="none" stroke="currentColor" stroke-width=".5" opacity=".11"/>
+            </pattern>
+            <!-- кладка: кирпичный символ -->
+            <pattern id="hh-brick" width="26" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 0h26M0 7h26M13 0v7M0 7v7" fill="none" stroke="currentColor" stroke-width=".8" opacity=".45"/>
+            </pattern>
+            <!-- утеплитель: волокно -->
+            <pattern id="hh-ins" width="14" height="10" patternUnits="userSpaceOnUse">
+              <path d="M0 10 7 0l7 10" fill="none" stroke="currentColor" stroke-width=".9" opacity=".38"/>
+            </pattern>
+            <!-- бетон: косая штриховка -->
+            <pattern id="hh-conc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="9" stroke="currentColor" stroke-width=".9" opacity=".32"/>
+            </pattern>
+            <!-- арматура: сетка -->
+            <pattern id="hh-rebar" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M0 0h20M0 0v20" fill="none" stroke="currentColor" stroke-width="1" opacity=".34"/>
+            </pattern>
+            <!-- дерево: продольное волокно -->
+            <pattern id="hh-timber" width="12" height="9" patternUnits="userSpaceOnUse">
+              <path d="M0 2.4h12M0 6.6h12" fill="none" stroke="currentColor" stroke-width=".7" opacity=".4"/>
+            </pattern>
+            <!-- грунт -->
+            <pattern id="hh-ground" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="14" stroke="currentColor" stroke-width=".9" opacity=".2"/>
+            </pattern>
+            <!-- мембрана: светлая плёнка -->
+            <linearGradient id="hh-memb" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1A1A1A" stop-opacity=".25"/>
+              <stop offset=".5" stop-color="#1A1A1A" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#1A1A1A" stop-opacity=".2"/>
+            </linearGradient>
+          </defs>
+
+          <!-- фон-миллиметровка чертежа -->
+          <rect class="house__deco" width="640" height="780" fill="url(#hh-grid-s)"/>
+          <rect class="house__deco" width="640" height="780" fill="url(#hh-grid-l)"/>
+
+          <!-- грунт -->
+          <g class="house__deco" aria-hidden="true">
+            <rect x="0" y="648" width="96" height="94" fill="url(#hh-ground)"/>
+            <rect x="544" y="648" width="96" height="94" fill="url(#hh-ground)"/>
+            <path d="M0 648h96M544 648h96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </g>
+
+          <!-- рамка листа: внутренняя рамка, угловые засечки + осевая -->
+          <g class="house__deco" aria-hidden="true">
+            <rect x="22" y="16" width="596" height="748" fill="none" stroke="currentColor" stroke-width="1" opacity=".38"/>
+            <path d="M50 168v-9M50 168h9M590 168v-9M590 168h-9M50 762v9M50 762h9M590 762v9M590 762h-9"
+                  fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+            <path class="house__axis" d="M320 152v590" fill="none" stroke="currentColor" stroke-width=".8"/>
+          </g>
+
+          <!-- ================= 01 КРОВЛЯ ================= -->
+          <g class="house__lyr" data-lyr="1">
+            <g class="house__lyr-in">
+              <path class="house__wash" d="M100 330 320 168 540 330 532 341 320 189 108 341Z"/>
+              <path data-draw d="M100 330 320 168 540 330 532 341 320 189 108 341Z"
+                    fill="url(#hh-timber)" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M122 314l4 6M148 294l4 6M175 275l4 6M201 256l4 6M228 236l4 6M254 217l4 6M280 197l4 6M307 178l4 6M518 314l-4 6M492 294l-4 6M465 275l-4 6M439 256l-4 6M412 236l-4 6M386 217l-4 6M360 197l-4 6M333 178l-4 6"
+                    fill="none" stroke="currentColor" stroke-width="1.1"/>
+              <path data-draw d="M108 341 320 189 532 341" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path data-draw d="M304 172h32" stroke="currentColor" stroke-width="2.6" fill="none"/>
+              <path d="M100 330v14M540 330v14M90 346h36M514 346h36" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <!-- дымоход -->
+              <path d="M424 306V196h24v110Z" fill="url(#hh-brick)" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M417 196v-9h38v9Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <path class="house__leader" d="M176 303 160 291"/>
+              <circle class="house__node" cx="159" cy="290" r="1.9"/>
+              <text class="house__lbl" x="180" y="302">СТРОПИЛА 50×200</text>
+              <text class="house__lbl" x="180" y="321">ОБРЕШЁТКА 25×100</text>
+            </g>
+          </g>
+
+          <!-- ========= 02 УТЕПЛИТЕЛЬ И МЕМБРАНЫ ========= -->
+          <g class="house__lyr" data-lyr="2">
+            <g class="house__lyr-in">
+              <path class="house__wash" d="M116 344 320 193 524 344 520 356 320 205 120 356Z"/>
+              <rect class="house__wash" x="120" y="352" width="400" height="20"/>
+              <path data-draw d="M116 344 320 193 524 344 520 356 320 205 120 356Z"
+                    fill="url(#hh-ins)" stroke="currentColor" stroke-width="1"/>
+              <path class="house__dash" d="M112 340 320 188 528 340" fill="none" stroke="currentColor" stroke-width="1"/>
+              <rect x="120" y="352" width="400" height="20" fill="url(#hh-ins)"/>
+              <path d="M120 352h400M120 372h400" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M120 351.6h400" fill="none" stroke="url(#hh-memb)" stroke-width="1.9"/>
+              <path class="house__dash" d="M120 348h400M120 376h400" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path class="house__leader" d="M200 382V370"/>
+              <circle class="house__node" cx="200" cy="369" r="1.9"/>
+              <text class="house__lbl" x="210" y="386">УТЕПЛИТЕЛЬ 200</text>
+              <text class="house__lbl" x="210" y="404">МЕМБРАНЫ</text>
+            </g>
+          </g>
+
+          <!-- ========== 03 КАРКАС И КЛАДКА ========== -->
+          <g class="house__lyr" data-lyr="3">
+            <g class="house__lyr-in">
+              <rect class="house__wash" x="120" y="372" width="26" height="228"/>
+              <rect class="house__wash" x="494" y="372" width="26" height="228"/>
+              <rect class="house__wash" x="300" y="470" width="18" height="130"/>
+              <rect x="120" y="372" width="26" height="228" fill="url(#hh-brick)" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="494" y="372" width="26" height="228" fill="url(#hh-ins)" stroke="currentColor" stroke-width="1.6"/>
+              <path data-draw d="M502 372v228M511 372v228M494 380h26M494 592h26M496 404 520 468" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="300" y="470" width="18" height="130" fill="url(#hh-brick)" stroke="currentColor" stroke-width="1.4"/>
+              <path class="house__leader" d="M164 472 149 478"/>
+              <circle class="house__node" cx="148" cy="479" r="1.9"/>
+              <text class="house__lbl" x="168" y="468">КЛАДКА 380</text>
+              <text class="house__lbl" x="168" y="487">ПО УРОВНЮ</text>
+              <path class="house__leader" d="M484 470H493"/>
+              <circle class="house__node" cx="494" cy="470" r="1.9"/>
+              <text class="house__lbl" x="404" y="466">КАРКАС 200</text>
+            </g>
+          </g>
+
+          <!-- ============ 04 КОММУНИКАЦИИ ============ -->
+          <g class="house__lyr" data-lyr="4">
+            <g class="house__lyr-in">
+              <rect class="house__wash" x="124" y="372" width="16" height="228"/>
+              <rect class="house__wash" x="146" y="406" width="330" height="24"/>
+              <rect class="house__wash" x="146" y="570" width="340" height="30"/>
+              <rect class="house__wash" x="420" y="376" width="58" height="30"/>
+              <rect x="124" y="372" width="16" height="228" fill="#1A1A1A" stroke="currentColor" stroke-width="1.1"/>
+              <path data-draw d="M128 378v216M136 378v216" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path data-draw d="M156 414h264M156 422h264" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M200 410v16M260 410v16M320 410v16M380 410v16" fill="none" stroke="currentColor" stroke-width="1"/>
+              <rect x="420" y="378" width="56" height="26" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <path d="M428 378v26M476 378v26" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path class="house__dash" d="M150 446h180" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M156 578h314M156 586h314" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="190" y="572" width="28" height="20" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <path class="house__leader" d="M164 548 142 542"/>
+              <circle class="house__node" cx="141" cy="541" r="1.9"/>
+              <text class="house__lbl" x="168" y="552">ТРУБЫ В ШТРОБЕ</text>
+            </g>
+          </g>
+
+          <!-- ============== 05 ФУНДАМЕНТ ============== -->
+          <g class="house__lyr" data-lyr="5">
+            <g class="house__lyr-in">
+              <rect class="house__wash" x="96" y="600" width="448" height="142"/>
+              <rect x="96" y="600" width="448" height="142" fill="url(#hh-conc)" stroke="currentColor" stroke-width="1.7"/>
+              <path data-draw d="M96 600h448" fill="none" stroke="currentColor" stroke-width="2.8"/>
+              <rect x="112" y="618" width="416" height="104" fill="url(#hh-rebar)"/>
+              <path class="house__dash" d="M112 618h416v104H112Z" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="582" cy="688" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M574 688h16M582 680v16" fill="none" stroke="currentColor" stroke-width=".9"/>
+              <circle cx="562" cy="672" r="1.4" fill="currentColor"/>
+              <circle cx="600" cy="706" r="1.4" fill="currentColor"/>
+              <circle cx="568" cy="708" r="1.4" fill="currentColor"/>
+              <rect class="house__plate" x="196" y="672" width="206" height="26"/>
+              <text class="house__lbl" x="204" y="690">ПЛИТА · АРМАТУРА Ø12</text>
+              <path class="house__leader" d="M402 685 431 665"/>
+              <circle class="house__node" cx="432" cy="664" r="1.9"/>
+            </g>
+          </g>
+
+          <!-- размерные линии и отметки уровня -->
+          <g class="house__deco" aria-hidden="true">
+            <path d="M48 168h12M48 330h12M54 168v162" fill="none" stroke="currentColor" stroke-width=".9"/>
+            <text class="house__dim" x="44" y="249" transform="rotate(-90 44 249)" text-anchor="middle">1 730</text>
+            <path d="M96 754v12M544 754v12M96 760h448" fill="none" stroke="currentColor" stroke-width=".9"/>
+            <text class="house__dim" x="320" y="751" text-anchor="middle">4 800</text>
+            <path d="M548 648 556 640 564 648" fill="none" stroke="currentColor" stroke-width=".9"/>
+            <text class="house__dim" x="570" y="646">0,000</text>
+            <path d="M88 120v-10M96 104l-8 6 8 6" fill="none" stroke="currentColor" stroke-width=".8" opacity=".8"/>
+          </g>
+        </svg>
+
+        <!-- основная надпись листа -->
+        <figcaption class="house__sheet">
+          <span class="house__sheet-cell"><i>Лист</i><b class="num">02 / 13</b></span>
+          <span class="house__sheet-cell"><i>Разрез</i><b>1—1</b></span>
+          <span class="house__sheet-cell"><i>Масштаб</i><b>1:50</b></span>
+          <span class="house__sheet-cell house__sheet-cell--grow"><i>Объект</i><b>Дом · конструктив</b></span>
+          <span class="house__sheet-cell house__sheet-cell--bar" aria-hidden="true"><span class="house__scalebar"></span></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="house__side">
+      <h2 class="section-title" id="house-title">
+        <span class="tw"><span>Дом нельзя проверить</span> <span class="gray">по фасаду.</span></span>
+      </h2>
+      <p class="section-lead">Настоящая стройка живёт внутри стен. Мы смотрим насквозь — до того, как стены закроют.</p>
+      <a class="link-more" href="#house-spec">Все пять слоёв</a>
+
+      <div class="house__spec" id="house-spec">
+        <p class="house__spec-cap">
+          <span>Слои разреза</span>
+          <span class="house__spec-hint">наведите или выберите строку</span>
+        </p>
+
+        <ol class="house__rows">
+          <li class="house__row" data-lyr="1">
+            <button class="house__row-btn" type="button" data-house-go="0" aria-pressed="true">
+              <span class="house__row-no">01</span>
+              <span class="house__row-name">Кровля</span>
+              <span class="house__row-norm">СП 17.13330</span>
+              <span class="house__row-text">Шаг обрешётки, узлы примыканий, вентиляция подкровельного пространства.</span>
+            </button>
+          </li>
+          <li class="house__row" data-lyr="2">
+            <button class="house__row-btn" type="button" data-house-go="1" aria-pressed="false">
+              <span class="house__row-no">02</span>
+              <span class="house__row-name">Утеплитель и мембраны</span>
+              <span class="house__row-norm">СП 50.13330</span>
+              <span class="house__row-text">Здесь прячутся 90% будущих бед: мостики холода, отсутствие пароизоляции.</span>
+            </button>
+          </li>
+          <li class="house__row" data-lyr="3">
+            <button class="house__row-btn" type="button" data-house-go="2" aria-pressed="false">
+              <span class="house__row-no">03</span>
+              <span class="house__row-name">Каркас и кладка</span>
+              <span class="house__row-norm">СП 15.13330, СП 70.13330</span>
+              <span class="house__row-text">Каждый ряд — по уровню, каждый узел — по проекту.</span>
+            </button>
+          </li>
+          <li class="house__row" data-lyr="4">
+            <button class="house__row-btn" type="button" data-house-go="3" aria-pressed="false">
+              <span class="house__row-no">04</span>
+              <span class="house__row-name">Коммуникации</span>
+              <span class="house__row-norm">СП 30.13330, СП 60.13330</span>
+              <span class="house__row-text">Всё, что будет замуровано в стены, проверяем до закрытия.</span>
+            </button>
+          </li>
+          <li class="house__row" data-lyr="5">
+            <button class="house__row-btn" type="button" data-house-go="4" aria-pressed="false">
+              <span class="house__row-no">05</span>
+              <span class="house__row-name">Фундамент</span>
+              <span class="house__row-norm">СП 22.13330, СП 63.13330</span>
+              <span class="house__row-text">Точка невозврата. После заливки исправить нельзя.</span>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell house__outro">
+    <p class="house__outro-big">Когда стены закроются, внутри останется только то, что мы проверили.</p>
+    <p class="house__outro-line">Поэтому мы проверяем всё — до закрытия.</p>
+  </div>
+</section>

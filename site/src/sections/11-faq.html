@@ -1,0 +1,145 @@
+<!-- 11. FAQ. Владелец: trust-blocks.
+     Аккордеон: button + aria-expanded/aria-controls, ответ в div.
+     Без JS (нет класса .acc--js) все ответы раскрыты; JS оставляет открытым один пункт.
+     Свои .faq__* классы вместо общего .acc: у общего компонента «+/−» рисуется
+     в ::after, а здесь иконка — квадрат с рамкой в разметке (часть чертёжной сетки). -->
+<section id="faq" class="section faq-sec" aria-labelledby="faq-h">
+  <div class="shell">
+    <header class="faq__head">
+      <div>
+        <p class="label">Вопросы</p>
+        <h2 class="section-title" id="faq-h">
+          <span class="tw"><span>Что спрашивают</span> <span class="gray">до первого выезда.</span></span>
+        </h2>
+      </div>
+      <p class="faq__count">Восемь вопросов</p>
+    </header>
+
+    <div class="faq" data-acc>
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1" aria-label="Чем технадзор отличается от строительного контроля подрядчика?">
+            <span class="faq__n" aria-hidden="true">01</span>
+            <span class="faq__t">Чем технадзор отличается от строительного контроля подрядчика?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+          <div class="faq__a-in">
+            <p>Контроль подрядчика работает на подрядчика. Технадзор нанят вами и не заинтересован в том, чтобы работы «прошли».</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-2" aria-expanded="true" aria-controls="faq-a-2" aria-label="Что входит в бесплатный первый выезд?">
+            <span class="faq__n" aria-hidden="true">02</span>
+            <span class="faq__t">Что входит в бесплатный первый выезд?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+          <div class="faq__a-in">
+            <p>Осмотр объекта, первичная фотофиксация, устное заключение и план контроля по этапам. Без договора и оплаты.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-3" aria-expanded="true" aria-controls="faq-a-3" aria-label="Вы работаете только в Казани?">
+            <span class="faq__n" aria-hidden="true">03</span>
+            <span class="faq__t">Вы работаете только в Казани?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+          <div class="faq__a-in">
+            <p>База — Казань и агломерация. Выезды по Татарстану — по договорённости, дальние объекты считаем отдельно.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-4" aria-expanded="true" aria-controls="faq-a-4" aria-label="Что делать, если подрядчик не хочет пускать инженера?">
+            <span class="faq__n" aria-hidden="true">04</span>
+            <span class="faq__t">Что делать, если подрядчик не хочет пускать инженера?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+          <div class="faq__a-in">
+            <p>Это уже ответ. Условие доступа к объекту прописывается в вашем <a class="faq__link" href="#guarantees">договоре</a> с подрядчиком до начала работ. Поможем сформулировать.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-5" aria-expanded="true" aria-controls="faq-a-5" aria-label="Что я получаю на руки?">
+            <span class="faq__n" aria-hidden="true">05</span>
+            <span class="faq__t">Что я получаю на руки?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+          <div class="faq__a-in">
+            <p>Отчёт: фото с датой и геометкой, замечания со ссылками на СП, вердикт «принимать / переделывать», стоимость исправления сейчас и позже. На приёмке этапа — акт.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6" aria-label="Сколько длится выезд?">
+            <span class="faq__n" aria-hidden="true">06</span>
+            <span class="faq__t">Сколько длится выезд?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+          <div class="faq__a-in">
+            <p>От 1,5 до 3 часов в зависимости от этапа. Точное время согласуем до выезда.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-7" aria-expanded="true" aria-controls="faq-a-7" aria-label="Можно ли проверить уже построенный дом?">
+            <span class="faq__n" aria-hidden="true">07</span>
+            <span class="faq__t">Можно ли проверить уже построенный дом?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
+          <div class="faq__a-in">
+            <p>Да: разовый аудит с тепловизором находит то, что снаружи не видно.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__item-h">
+          <button class="faq__q" type="button" id="faq-q-8" aria-expanded="true" aria-controls="faq-a-8" aria-label="Кто отвечает, если инженер ошибся?">
+            <span class="faq__n" aria-hidden="true">08</span>
+            <span class="faq__t">Кто отвечает, если инженер ошибся?</span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
+          <div class="faq__a-in">
+            <p><a class="faq__link" href="#guarantees">Договор</a> и страхование ответственности инженера. Ответственность прописана до начала работ, а не после спора.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq__foot">
+      <p class="faq__foot-t">Остался вопрос, которого здесь нет?</p>
+      <a class="faq__foot-link" href="#contact">Спросить инженера<span class="faq__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
