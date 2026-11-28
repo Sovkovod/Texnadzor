@@ -71,6 +71,17 @@ fs.writeFileSync(path.join(HERE, 'index.html'), shell, 'utf8');
 
 // ---------- ассеты ----------
 copyDir(path.join(SRC, 'assets'), path.join(HERE, 'assets'));
+
+// ---------- публикуемая копия для GitHub Pages ----------
+// GitHub Pages отдаёт ветку main, папку /docs — туда и кладём готовую страницу.
+// Поэтому готовую страницу и картинки кладём ещё и туда — на сайт уходит именно эта копия.
+const PUBLISH = path.join(HERE, '..', 'docs');
+fs.mkdirSync(path.join(PUBLISH, 'assets'), { recursive: true });
+fs.writeFileSync(path.join(PUBLISH, 'index.html'), shell, 'utf8');
+copyDir(path.join(SRC, 'assets'), path.join(PUBLISH, 'assets'));
+// .nojekyll — чтобы Pages не пропускал страницу через Jekyll и отдавал файл как есть.
+fs.writeFileSync(path.join(PUBLISH, '.nojekyll'), '');
+
 function copyDir(from, to) {
   if (!fs.existsSync(from)) return;
   fs.mkdirSync(to, { recursive: true });
@@ -83,4 +94,5 @@ function copyDir(from, to) {
 }
 
 console.log(`[build] index.html — ${kb(shell)} | CSS ${kb(css)} | JS ${kb(js)}`);
+console.log(`[build] опубликовано в docs/index.html (+ docs/assets) — это и отдаёт GitHub Pages`);
 console.log(`[build] секции (${sections.length}): ${sections.join(' ') || '—'}`);

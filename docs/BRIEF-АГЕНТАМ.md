@@ -38,7 +38,9 @@ node serve.mjs
 ```
 
 Если `node` не в PATH — `C:\Users\User\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`.
-Публикация на GitHub Pages идёт сама из `.github/workflows/pages.yml` при push в `main`.
+Публикация на GitHub Pages — просто push в `main`: `build.mjs` пишет копию страницы
+в `docs/index.html` (+ `docs/assets/`), а Pages отдаёт именно эту папку. Отдельной
+сборки на стороне GitHub нет, ничего настраивать не нужно.
 
 **Сборка должна проходить без ошибок после каждого твоего изменения.** Если build ругается —
 починить до сдачи задачи.

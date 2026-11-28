@@ -27,10 +27,11 @@ node serve.mjs
 
 ## Публикация
 
-Публикуется сама: `.github/workflows/pages.yml` на каждый push в `main` собирает
-`index.html` и выкладывает его вместе с `assets/` на GitHub Pages —
-<https://sovkovod.github.io/Texnadzor/>. Источник Pages настраивается один раз:
-Settings → Pages → Source = **GitHub Actions**. Подробнее — `../README.md`.
+`node build.mjs` кладёт страницу сразу в два места: `site/index.html` (локальный
+просмотр) и `docs/index.html` + `docs/assets/`. Вторая копия — то, что отдаёт
+GitHub Pages: <https://sovkovod.github.io/Texnadzor/>. Pages уже настроен на ветку
+`main`, папку `/docs`, поэтому публикуется обычный push — никаких настроек и workflow.
+Подробнее — `../README.md`, раздел «Публикация на GitHub Pages».
 
 ## Структура
 
