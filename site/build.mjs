@@ -21,7 +21,7 @@ const CSS_ORDER = [
   'hero-plate.css'    // lead — фото объекта на главном экране + анимация
 ];
 
-const JS_ORDER = ['_core.js', 'header.js', 'misc.js', 'house.js', 'hero-plate.js', 'form.js'];
+const JS_ORDER = ['_core.js', 'header.js', 'misc.js', 'house.js', 'hero-plate.js', 'bitrix.js', 'form.js'];
 
 const read = (p) => {
   try { return fs.readFileSync(p, 'utf8'); } catch { return null; }

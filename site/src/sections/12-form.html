@@ -1,5 +1,6 @@
 <!-- 12 / ЗАЯВКА — тёмная секция. Форма бесплатного выезда, валидация и панель успеха
-     работают на form.js; сетевых запросов нет. Источник текста: KONTENT.md §12.
+     работают на form.js; отправка — в Bitrix24 через bitrix.js (crm.lead.add) или,
+     если интеграция не настроена, локально. Источник текста: KONTENT.md §12.
      Владелец: conversion. -->
 <section id="contact" class="section section--dark form-sec" aria-labelledby="form-h">
   <div class="shell">
@@ -45,11 +46,26 @@
             </div>
           </div>
 
+          <div class="form__row form__row--two">
+            <div class="field form__field">
+              <label class="field__label" for="lead-address">Адрес объекта</label>
+              <input class="field__input" id="lead-address" name="address" type="text" placeholder="Казань, ул. ..."
+                     autocomplete="street-address" required aria-describedby="err-address">
+              <span class="field__msg" id="err-address" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field form__field">
+              <label class="field__label" for="lead-email">E-mail · необязательно</label>
+              <input class="field__input" id="lead-email" name="email" type="email" inputmode="email" placeholder="name@mail.ru"
+                     autocomplete="email" aria-describedby="err-email">
+              <span class="field__msg" id="err-email" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
           <div class="field form__field">
-            <label class="field__label" for="lead-address">Адрес объекта</label>
-            <input class="field__input" id="lead-address" name="address" type="text" placeholder="Казань, ул. ..."
-                   autocomplete="street-address" required aria-describedby="err-address">
-            <span class="field__msg" id="err-address" role="alert" aria-live="polite"></span>
+            <label class="field__label" for="lead-comment">Комментарий · необязательно</label>
+            <textarea class="field__input field__input--area" id="lead-comment" name="comment" rows="3"
+                      placeholder="Что проверить: этап стройки, узел, вопрос подрядчику"></textarea>
           </div>
 
           <div class="field form__field form__field--file">
@@ -69,6 +85,12 @@
             </button>
             <ul class="form__files" id="file-list" aria-live="polite"></ul>
             <span class="field__msg" id="err-file" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- ловушка для ботов: человек это поле не видит и не заполняет -->
+          <div class="form__hp" aria-hidden="true">
+            <label for="lead-website">Не заполняйте это поле</label>
+            <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
           <div class="form__meta">

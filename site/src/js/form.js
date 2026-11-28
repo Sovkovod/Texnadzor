@@ -3,31 +3,35 @@
    автоопределение региона по часовому поясу. Плюс появление строк тарифов.
    Владелец: conversion.
 
-   КОНТРАКТ ОТПРАВКИ (куда подключать почту / Telegram)
+   КОНТРАКТ ОТПРАВКИ
    ---------------------------------------------------------------------------
-   Сейчас сетевых запросов НЕТ вообще: заявка проверяется, собирается в объект
-   и складывается в window.__TN_LEAD (плюс история — window.__TN_LEADS).
+   Доставку заявки делает отдельный модуль bitrix.js (window.TN.bitrix):
+     • mode: 'proxy'   — POST на серверный прокси (deploy/bitrix24/), рекомендуется;
+     • mode: 'webhook' — прямой crm.lead.add в Bitrix24, только для проверки;
+     • mode: 'off'     — сеть не трогаем: заявка проверяется, собирается в объект
+                         и складывается в window.__TN_LEAD (плюс история —
+                         window.__TN_LEADS). Так сайт работает сразу после сборки.
+   Здесь остаются только интерфейс, проверка полей и обратная связь «успех/ошибка».
 
    Объект заявки:
      {
        name:         "Иван",                 // trim
        phone:        "+78430000000",         // нормализация: +7 и 10 цифр
        phoneDisplay: "+7 (843) 000-00-00",   // как в поле ввода
+       email:        "ivan@mail.ru",         // необязательное, trim
        address:      "Казань, ул. ...",      // trim
+       comment:      "Этап: кровля",         // необязательное, trim
+       website:      "",                     // ловушка для ботов, должно быть пусто
        region:       "Регион определён: Казань (МСК)",
        timezone:     "Europe/Moscow",        // Intl, без сети и без IP
        files:        [{name, size, type}],   // только метаданные, без чтения
        consent:      true,
        page:         location.href,
+       startedAt:    "2026-01-01T10:00:00.000Z", // когда открыли страницу
        createdAt:    "2026-01-01T10:00:00.000Z"
      }
 
-   Чтобы включить реальную отправку — заменить блок «локальный приём заявки»
-   в onSubmit() на один из вариантов, сохранив интерфейс «успех / ошибка»:
-     • свой эндпоинт:  POST /api/lead, JSON-тело — объект lead ниже
-     • почта:          POST на сервис форм (Formspree / Getform) с тем же JSON
-     • Telegram:       POST на СВОЙ прокси → api.telegram.org/bot<TOKEN>/sendMessage
-                       (токен только на сервере, никогда в этом файле)
+   Поля Bitrix24, UTM-метки и настройки — в шапке bitrix.js и в docs/BITRIX24.md.
    Никаких сторонних библиотек и ключей в клиентском коде.
    ============================================================================ */
 if (!window.TN) return;
@@ -47,6 +51,9 @@ TN.ready(function () {
   var nameEl = document.getElementById('lead-name');
   var phoneEl = document.getElementById('lead-phone');
   var addrEl = document.getElementById('lead-address');
+  var emailEl = document.getElementById('lead-email');
+  var commentEl = document.getElementById('lead-comment');
+  var hpEl = document.getElementById('lead-website');
   var consentEl = document.getElementById('lead-consent');
   var fileInput = document.getElementById('lead-photo');
   var dropzone = document.getElementById('dropzone');
@@ -59,6 +66,7 @@ TN.ready(function () {
 
   var sending = false;
   var sent = false;
+  var startedAt = new Date().toISOString();
 
   /* ==========================================================================
      Регион: только Intl.DateTimeFormat().resolvedOptions().timeZone.
@@ -218,6 +226,22 @@ TN.ready(function () {
     return true;
   }
 
+  /* E-mail необязателен: проверяем, только если его начали вводить. */
+  function validateEmail() {
+    if (!emailEl) return true;
+    var v = (emailEl.value || '').trim();
+    if (!v) {
+      clearErr('email');
+      return true;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-zА-Яа-я]{2,}$/.test(v)) {
+      setErr('email', 'Похоже на опечатку в адресе почты.');
+      return false;
+    }
+    clearErr('email');
+    return true;
+  }
+
   function validateConsent() {
     if (!consentEl.checked) {
       setErr('consent', 'Без согласия отправить нельзя.');
@@ -232,8 +256,9 @@ TN.ready(function () {
     var a = validateName();
     var b = validatePhone();
     var c = validateAddress();
-    var d = validateConsent();
-    return a && b && c && d;
+    var d = validateEmail();
+    var e = validateConsent();
+    return a && b && c && d && e;
   }
 
   /* ==========================================================================
@@ -395,6 +420,17 @@ TN.ready(function () {
     if ((addrEl.value || '').trim()) validateAddress();
   });
 
+  if (emailEl) {
+    emailEl.addEventListener('input', function () {
+      var v = (emailEl.value || '').trim();
+      if (!v || /^[^\s@]+@[^\s@]+\.[A-Za-zА-Яа-я]{2,}$/.test(v)) clearErr('email');
+    });
+
+    emailEl.addEventListener('blur', function () {
+      if ((emailEl.value || '').trim()) validateEmail();
+    });
+  }
+
   consentEl.addEventListener('change', function () {
     if (consentEl.checked) clearErr('consent');
   });
@@ -408,7 +444,10 @@ TN.ready(function () {
       name: (nameEl.value || '').trim(),
       phone: nat ? '7' + nat : '',
       phoneDisplay: fmtPhone(nat),
+      email: (emailEl && emailEl.value ? emailEl.value : '').trim(),
       address: (addrEl.value || '').trim(),
+      comment: (commentEl && commentEl.value ? commentEl.value : '').trim(),
+      website: (hpEl && hpEl.value ? hpEl.value : '').trim(),
       region: currentRegion.region,
       timezone: currentRegion.tz,
       files: picked.map(function (p) {
@@ -416,6 +455,7 @@ TN.ready(function () {
       }),
       consent: !!consentEl.checked,
       page: window.location.href,
+      startedAt: startedAt,
       createdAt: new Date().toISOString()
     };
   }
@@ -436,7 +476,8 @@ TN.ready(function () {
   }
 
   /* ==========================================================================
-     Отправка (локальная) и панель успеха
+     Отправка: Bitrix24 через TN.bitrix, если интеграция включена;
+     иначе — локальный приём (сеть не трогаем, как было).
      ========================================================================== */
   function showSuccess() {
     form.hidden = true;
@@ -446,10 +487,52 @@ TN.ready(function () {
     }
   }
 
+  function setStatus(message, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = message || '';
+    statusEl.classList.toggle('is-error', !!isError);
+  }
+
+  function lockForm(on) {
+    form.classList.toggle('is-sending', on);
+    if (on) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+
+    if (submitBtn) {
+      submitBtn.disabled = !!on;
+      submitBtn.setAttribute('aria-disabled', on ? 'true' : 'false');
+    }
+  }
+
+  /* без настроенного приёма заявка всё равно принимается локально */
+  function localAccept() {
+    return new Promise(function (resolve) {
+      window.setTimeout(function () {
+        resolve({ mode: 'local', id: 0 });
+      }, 700);
+    });
+  }
+
+  function deliver(lead) {
+    var b24 = window.TN && window.TN.bitrix;
+    if (b24 && typeof b24.send === 'function' && b24.enabled()) {
+      return b24.send(lead);
+    }
+    return localAccept();
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
     if (sending || sent) return;
+
+    /* ловушка для ботов: поле скрыто, человек его не заполнит */
+    if (hpEl && hpEl.value) {
+      sending = true;
+      sent = true;
+      showSuccess();
+      return;
+    }
 
     if (!validateAll()) {
       if (statusEl) {
@@ -468,26 +551,36 @@ TN.ready(function () {
     window.__TN_LEADS = window.__TN_LEADS || [];
     window.__TN_LEADS.push(lead);
 
-    /* ---------- локальный приём заявки: сетевых запросов нет ---------- */
     sending = true;
-    if (statusEl) {
-      statusEl.textContent = 'Отправляем заявку…';
-      statusEl.classList.remove('is-error');
-    }
-    form.classList.add('is-sending');
-    form.setAttribute('aria-busy', 'true');
-    submitBtn.disabled = true;
-    submitBtn.setAttribute('aria-disabled', 'true');
+    lockForm(true);
+    setStatus('Отправляем заявку…', false);
 
-    window.setTimeout(function () {
+    var request;
+    try {
+      request = deliver(lead);
+    } catch (err) {
+      request = Promise.reject(err);
+    }
+
+    request.then(function (result) {
       sending = false;
       sent = true;
-      form.classList.remove('is-sending');
-      form.removeAttribute('aria-busy');
-      if (statusEl) statusEl.textContent = '';
+      lockForm(false);
+      setStatus('');
+      window.__TN_LEAD_RESULT = result;
       showSuccess();
-    }, 900);
-    /* ---------- конец локального приёма ---------- */
+    }).catch(function (err) {
+      sending = false;
+      lockForm(false);
+
+      var reason = (err && err.message) ? err.message : 'Сеть недоступна.';
+      if (window.console && window.console.warn) {
+        window.console.warn('[TN] заявка не ушла:', reason, err);
+      }
+
+      setStatus('Не удалось отправить. Проверьте связь или позвоните: +7 843 000-00-00.', true);
+      if (submitBtn) submitBtn.focus();
+    });
   });
 
   /* сброс возможной браузерной подсветки при повторном вводе */

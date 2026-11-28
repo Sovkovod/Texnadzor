@@ -1,20 +1,29 @@
 # -*- coding: utf-8 -*-
 """
-Пересборка выреза дома для первого экрана (house-cut-1x/2x/3x.webp).
+Пересборка картинки дома для первого экрана (house-cut-1x/2x/3x.webp).
 
-Зачем: исходный мастер (_source/hero/house-master.png) нормальный, но из него
-раньше нарезали размеры «в лоб» — ресайз RGBA без премультиплая. Из-за этого:
-  * цвет дома «размазывался» в прозрачную зону, и вся кромка шла мутно-коричневой
-    каймой шириной 3–6 px (на кремовом фоне читается как обгрызенный край);
-  * полупрозрачная бахрома после ресайза становилась рваной.
+ЧТО ИЗМЕНИЛОСЬ
+--------------
+Раньше мастер (_source/hero/house-master.png) был обрезан «в размер дома»:
+рамка шла ровно по краю силуэта, поэтому на экране дом стоял вплотную к краям
+картинки и читался как обрезанный по бокам и сверху.
 
-Здесь:
-  1) альфа-канал чистится: бинаризация -> медиана 3x3 (убирает пыль и дырки
-     в 1 px) -> мягкая кромка 1 px;
-  2) RGB «доращивается» под прозрачные пиксели цветом ближайшего объекта
-     (edge extend) — именно это убирает коричневый ореол;
-  3) уменьшение делается в премультиплай-альфе, потом обратно в прямой alpha;
-  4) пишутся те же три ширины: 660 / 1320 / 2160.
+Теперь мастер собирается из исходного рендера (_source/дизайн/polza-1795871337391.png,
+полный кадр 1376x768) и НЕ режет дом:
+  * фон-крем отделяется от дома заливкой от границы кадра (cream-key), поэтому
+    светлые участки внутри фасада не выбиваются в дырки;
+  * там, где раньше лежал старый мастер, его альфа (уже вычищенная) сохраняется —
+    кромка остаётся такой, какой её утвердили;
+  * кадр обрезается по содержимому с полями PAD по бокам и сверху, а снизу — ровно
+    по цоколю, чтобы дом по-прежнему стоял на линии уровня (hero-plate.css).
+    То есть дом не обрезается: с боков и сверху остаются прозрачные поля,
+    а низ совпадает с базой дома.
+
+Затем, как и раньше:
+  * RGB «доращивается» под прозрачные пиксели цветом ближайшего объекта
+    (edge extend) — это убирает коричневый/кремовый ореол;
+  * уменьшение делается в премультиплай-альфе, потом обратно в прямой alpha;
+  * пишутся три ширины: 660 / 1320 / 1980.
 
 Запуск:  python _source/hero/make-hero-cuts.py
 """
@@ -26,10 +35,71 @@ from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SRC = os.path.join(HERE, "house-master.png")
+RENDER = os.path.join(ROOT, "_source", "дизайн", "polza-1795871337391.png")
+RENDER_ALT = os.path.join(ROOT, "polza-1795871337391.png")
+MASTER_OLD = os.path.join(HERE, "house-master.png")          # прежняя альфа, только для согласования кромки
+MASTER_OUT = os.path.join(HERE, "house-master-full.png")     # новый мастер: полный кадр с полями
 OUT = os.path.join(ROOT, "site", "src", "assets", "hero")
 
-WIDTHS = [(660, "house-cut-1x.webp"), (1320, "house-cut-2x.webp"), (2160, "house-cut-3x.webp")]
+WIDTHS = [(660, "house-cut-1x.webp"), (1320, "house-cut-2x.webp"), (1980, "house-cut-3x.webp")]
+
+PAD = 54          # поля вокруг дома по бокам и сверху, px (на ширине 1376 это ~4%)
+CREAM_TOL = 16    # допуск «это ещё крем-фон»
+
+
+def cream_reference(rgb):
+    """Цвет кремового фона — медиана четырёх угловых площадок."""
+    h, w, _ = rgb.shape
+    k = 24
+    corners = np.concatenate([
+        rgb[:k, :k].reshape(-1, 3), rgb[:k, -k:].reshape(-1, 3),
+        rgb[-k:, :k].reshape(-1, 3), rgb[-k:, -k:].reshape(-1, 3),
+    ])
+    return np.median(corners, axis=0)
+
+
+def background_mask(rgb, cream, tol=CREAM_TOL, iters=1200):
+    """Фон = кремовые пиксели, связанные с краем кадра (заливка от границы)."""
+    near = (np.abs(rgb - cream).max(axis=2) <= tol)
+    seed = np.zeros_like(near)
+    seed[0, :] = seed[-1, :] = True
+    seed[:, 0] = seed[:, -1] = True
+    bg = near & seed
+    for _ in range(iters):
+        grow = bg.copy()
+        grow[1:, :] |= bg[:-1, :]
+        grow[:-1, :] |= bg[1:, :]
+        grow[:, 1:] |= bg[:, :-1]
+        grow[:, :-1] |= bg[:, 1:]
+        new = near & grow
+        if new.sum() == bg.sum():
+            break
+        bg = new
+    return bg
+
+
+def soften(alpha, blur=0.9, lo=0.35, hi=0.65):
+    """Мягкая кромка 1 px: сгладить и переназначить переход вокруг 0.5."""
+    img = Image.fromarray((alpha * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(blur))
+    a = np.array(img, dtype=np.float32) / 255.0
+    a = np.clip((a - lo) / (hi - lo), 0.0, 1.0)
+    a[a < 0.04] = 0.0
+    a[a > 0.96] = 1.0
+    return a
+
+
+def paste_old_alpha(alpha, old, offset):
+    """Подставить вычищенную альфу прежнего мастера в его прямоугольник."""
+    x0, y0 = offset
+    a_old = np.array(old.split()[-1].convert("L"), dtype=np.float32) / 255.0
+    h, w = a_old.shape
+    hh, ww = alpha.shape
+    if y0 + h > hh or x0 + w > ww:
+        print("[cut] ВНИМАНИЕ: старый мастер выходит за кадр, пропускаю согласование")
+        return alpha
+    region = alpha[y0:y0 + h, x0:x0 + w]
+    alpha[y0:y0 + h, x0:x0 + w] = np.maximum(region, a_old)
+    return alpha
 
 
 def edge_extend(rgb, valid, steps=40):
@@ -58,26 +128,6 @@ def edge_extend(rgb, valid, steps=40):
     return rgb
 
 
-def clean_alpha(alpha, sharpness=0.40):
-    """Сузить мягкую кромку исходника до ~1 px, сохранив положение контура.
-
-    В мастере альфа-переход шириной ~4 px: контур один, но «юбка» тянется
-    далеко в обе стороны, поэтому край выглядит рыхлым и обсосанным.
-    Пересчитываем контраст вокруг середины перехода (0.5), не сдвигая контур.
-    """
-    a = alpha / 255.0
-    a[a < 0.12] = 0.0
-    a[a > 0.88] = 1.0
-    lo, hi = 0.5 - sharpness / 2, 0.5 + sharpness / 2
-    a = np.clip((a - lo) / (hi - lo), 0.0, 1.0)
-    img = Image.fromarray((a * 255).astype(np.uint8), "L").filter(ImageFilter.MedianFilter(5))
-    img = img.filter(ImageFilter.GaussianBlur(0.6))
-    a = np.array(img, dtype=np.float32) / 255.0
-    a[a < 0.04] = 0.0
-    a[a > 0.96] = 1.0
-    return a
-
-
 def resize_premultiplied(rgb_ext, alpha, size):
     h, w = size[1], size[0]
     prem = rgb_ext * alpha[:, :, None]
@@ -96,23 +146,72 @@ def resize_premultiplied(rgb_ext, alpha, size):
 
 
 def main():
-    if not os.path.exists(SRC):
-        sys.exit("нет файла: " + SRC)
-    master = Image.open(SRC).convert("RGBA")
-    arr = np.array(master, dtype=np.float32)
-    rgb, alpha = arr[:, :, :3], arr[:, :, 3]
+    src = RENDER if os.path.exists(RENDER) else RENDER_ALT
+    if not os.path.exists(src):
+        sys.exit("нет рендера: " + RENDER)
+    print("[cut] исходник:", os.path.relpath(src, ROOT))
 
-    a = clean_alpha(alpha)
-    valid = a >= 1.0
-    rgb_ext = edge_extend(rgb, valid)
+    render = Image.open(src).convert("RGB")
+    rgb = np.array(render, dtype=np.float32)
+    cream = cream_reference(rgb)
+    print("[cut] крем фона:", cream.round().astype(int).tolist())
 
-    w0, h0 = master.size
+    bg = background_mask(rgb, cream)
+    alpha = soften((~bg).astype(np.float32))
+
+    if os.path.exists(MASTER_OLD):
+        old = Image.open(MASTER_OLD).convert("RGBA")
+        # прежний мастер — кроп рендера, смещение проверено по альфе (IoU 0.97)
+        alpha = paste_old_alpha(alpha, old, (100, 112))
+        print("[cut] кромка согласована со старым мастером, смещение (100,112)")
+
+    solid = alpha > 0.5
+    # рамку кадра считаем по «явному» содержимому: край кадра иногда ловит
+    # одиночные почти-кремовые пылинки и мягкую виньетку, из-за которых дом
+    # выглядел прижатым к краю. Явное содержимое — непрозрачное и заметно
+    # отличное от кремового фона.
+    strong = solid & (np.abs(rgb - cream).max(axis=2) > 40)
+    col_need = max(2, int(0.002 * strong.shape[0]))
+    row_need = max(2, int(0.002 * strong.shape[1]))
+    cols = np.where(strong.sum(axis=0) >= col_need)[0]
+    rows = np.where(strong.sum(axis=1) >= row_need)[0]
+    x_min, x_max = int(cols.min()), int(cols.max())
+    y_min, y_max = int(rows.min()), int(rows.max())
+    print("[cut] силуэт в рендере: x %d..%d, y %d..%d" % (x_min, x_max, y_min, y_max))
+
+    # поля по бокам и сверху; снизу — ровно по цоколю (дом стоит на линии уровня)
+    x0 = max(0, x_min - PAD)
+    x1 = min(rgb.shape[1], x_max + 1 + PAD)
+    y0 = max(0, y_min - PAD)
+    y1 = y_max + 1
+    print("[cut] кадр: x %d..%d, y %d..%d  (%dx%d)" % (x0, x1, y0, y1, x1 - x0, y1 - y0))
+
+    alpha_c = alpha[y0:y1, x0:x1]
+    rgb_c = rgb[y0:y1, x0:x1]
+    rgb_ext = edge_extend(rgb_c, alpha_c >= 1.0)
+
+    master = np.zeros((y1 - y0, x1 - x0, 4), dtype=np.uint8)
+    master[:, :, :3] = np.clip(rgb_ext, 0, 255).astype(np.uint8)
+    master[:, :, 3] = np.clip(alpha_c * 255, 0, 255).astype(np.uint8)
+    Image.fromarray(master, "RGBA").save(MASTER_OUT, "PNG", optimize=True)
+    print("[cut] мастер: %s" % os.path.relpath(MASTER_OUT, ROOT))
+
+    w0, h0 = x1 - x0, y1 - y0
     for width, name in WIDTHS:
         height = int(round(h0 * width / w0))
-        img = resize_premultiplied(rgb_ext, a, (width, height))
+        img = resize_premultiplied(rgb_ext, alpha_c, (width, height))
         path = os.path.join(OUT, name)
         img.save(path, "WEBP", quality=92, method=6)
-        print(f"[cut] {name}: {width}x{height}  {os.path.getsize(path)/1024:.1f} KB")
+
+        a = np.array(img)[:, :, 3]
+        solid = a > 40
+        ys, xs = np.where(solid)
+        left, right = int(xs.min()), width - 1 - int(xs.max())
+        top, bottom = int(ys.min()), height - 1 - int(ys.max())
+        print("[cut] %s: %dx%d  %5.1f KB  поля L/R/T/B = %d/%d/%d/%d px"
+              % (name, width, height, os.path.getsize(path) / 1024, left, right, top, bottom))
+        if min(left, right, top) < 8:
+            print("[cut] ВНИМАНИЕ: дом прижат к краю — поля меньше 8 px")
 
 
 if __name__ == "__main__":

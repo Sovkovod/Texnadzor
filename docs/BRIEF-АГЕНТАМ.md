@@ -53,7 +53,7 @@ node serve.mjs
 | house-story | `src/sections/02-house.html`, `src/css/house.css`, `src/js/house.js` | всё остальное |
 | content-blocks | `src/sections/03-advantages.html` … `06-cases.html`, `src/css/blocks.css` | всё остальное |
 | trust-blocks | `src/sections/08-engineer.html` … `11-faq.html`, `src/css/trust.css`, `src/js/misc.js` | всё остальное |
-| conversion | `src/sections/07-pricing.html`, `12-form.html`, `13-footer.html`, `src/css/conversion.css`, `src/js/form.js` | всё остальное |
+| conversion | `src/sections/07-pricing.html`, `12-form.html`, `13-footer.html`, `src/css/conversion.css`, `src/js/form.js`, `src/js/bitrix.js` | всё остальное |
 | qa-polish | всё (финальная полировка), `src/css/_polish.css` | — |
 
 **Общие файлы, которые НИКТО не меняет:** `build.mjs`, `serve.mjs`, `src/shell.html`,

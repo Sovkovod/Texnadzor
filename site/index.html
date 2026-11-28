@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A2B'/%3E%3Cpath d='M9 22V13l7-4 7 4v9' fill='none' stroke='%23F1F0EE' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<!-- build: 2026-11-28 18:07 UTC -->
+<!-- build: 2026-11-28 18:32 UTC -->
 <style>
 /* ============ _tokens.css ============ */
 /* Токены дизайн-системы. Источник истины — ../../ДИЗАЙН-КОНТРАКТ.md
@@ -2189,6 +2189,18 @@ body.is-locked { overflow: hidden; }
 }
 .form__field { min-width: 0; }
 
+/* ловушка для ботов: поле есть в разметке, но человек его не видит */
+.form__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.form__hp:focus-within { outline: none; }
+
 /* фото объекта */
 .form__field--file { gap: 10px; }
 .form__file-input {
@@ -4014,7 +4026,8 @@ body.is-locked { overflow: hidden; }
 
 <!-- ============ 12-form.html ============ -->
 <!-- 12 / ЗАЯВКА — тёмная секция. Форма бесплатного выезда, валидация и панель успеха
-     работают на form.js; сетевых запросов нет. Источник текста: KONTENT.md §12.
+     работают на form.js; отправка — в Bitrix24 через bitrix.js (crm.lead.add) или,
+     если интеграция не настроена, локально. Источник текста: KONTENT.md §12.
      Владелец: conversion. -->
 <section id="contact" class="section section--dark form-sec" aria-labelledby="form-h">
   <div class="shell">
@@ -4060,11 +4073,26 @@ body.is-locked { overflow: hidden; }
             </div>
           </div>
 
+          <div class="form__row form__row--two">
+            <div class="field form__field">
+              <label class="field__label" for="lead-address">Адрес объекта</label>
+              <input class="field__input" id="lead-address" name="address" type="text" placeholder="Казань, ул. ..."
+                     autocomplete="street-address" required aria-describedby="err-address">
+              <span class="field__msg" id="err-address" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field form__field">
+              <label class="field__label" for="lead-email">E-mail · необязательно</label>
+              <input class="field__input" id="lead-email" name="email" type="email" inputmode="email" placeholder="name@mail.ru"
+                     autocomplete="email" aria-describedby="err-email">
+              <span class="field__msg" id="err-email" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
           <div class="field form__field">
-            <label class="field__label" for="lead-address">Адрес объекта</label>
-            <input class="field__input" id="lead-address" name="address" type="text" placeholder="Казань, ул. ..."
-                   autocomplete="street-address" required aria-describedby="err-address">
-            <span class="field__msg" id="err-address" role="alert" aria-live="polite"></span>
+            <label class="field__label" for="lead-comment">Комментарий · необязательно</label>
+            <textarea class="field__input field__input--area" id="lead-comment" name="comment" rows="3"
+                      placeholder="Что проверить: этап стройки, узел, вопрос подрядчику"></textarea>
           </div>
 
           <div class="field form__field form__field--file">
@@ -4084,6 +4112,12 @@ body.is-locked { overflow: hidden; }
             </button>
             <ul class="form__files" id="file-list" aria-live="polite"></ul>
             <span class="field__msg" id="err-file" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- ловушка для ботов: человек это поле не видит и не заполняет -->
+          <div class="form__hp" aria-hidden="true">
+            <label for="lead-website">Не заполняйте это поле</label>
+            <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
           <div class="form__meta">
@@ -4738,6 +4772,410 @@ if (houseFig) {
 }
 }());
 
+/* ============ bitrix.js ============ */
+;(function(){
+'use strict';
+/* ============================================================================
+   bitrix.js — отправка заявки из формы в Bitrix24 CRM (crm.lead.add.json).
+
+   Зачем отдельный файл: form.js отвечает за интерфейс (маска, валидация,
+   дропзона), а этот модуль — только за доставку. Поменять CRM или способ
+   доставки можно, не трогая интерфейс.
+
+   ---------------------------------------------------------------------------
+   НАСТРОЙКА (единственное, что нужно сделать перед публикацией)
+   ---------------------------------------------------------------------------
+   Ниже в CONFIG выберите режим:
+
+   mode: 'off'      — отправки нет: заявка проверяется и уходит в консоль
+                      (window.__TN_LEAD). Так сайт работает сразу после сборки.
+   mode: 'proxy'    — РЕКОМЕНДУЕТСЯ. POST на свой маленький серверный прокси
+                      (файлы в deploy/bitrix24/), прокси сам вызывает Bitrix24.
+                      Вебхук остаётся на сервере и не виден посетителям.
+   mode: 'webhook'  — POST прямо в Bitrix24 с адреса портала. Годится только для
+                      быстрой проверки на своём компьютере: URL вебхука виден в
+                      исходном коде страницы, и любой желающий сможет создавать
+                      лиды от вашего имени. Для боевого сайта — не использовать.
+
+   Примеры:
+     mode: 'proxy',   proxy:   '/api/bitrix24/webhook.php'
+     mode: 'webhook', webhook: 'https://mycompany.bitrix24.ru/rest/1/abc123def456/'
+
+   Остальные поля CONFIG:
+     sourceId            — код источника в CRM ('WEB' есть в Bitrix24 по умолчанию);
+     sourceDescription   — подпись источника, видна менеджеру в карточке лида;
+     assignedById        — ID ответственного сотрудника (0 — по правилам портала);
+     requestTimeout      — сколько ждать ответ, мс;
+     utmTtlDays          — сколько помнить UTM-метки первого визита, дней.
+
+   Что уходит в лид:
+     TITLE / NAME / PHONE / EMAIL / ADDRESS / COMMENTS / SOURCE_ID /
+     SOURCE_DESCRIPTION / UTM_* / ASSIGNED_BY_ID.
+   Фото объекта не передаются: crm.lead.add не принимает бинарные файлы.
+   Имена выбранных файлов попадают в COMMENTS, чтобы менеджер их запросил.
+   Как включить реальную загрузку — docs/BITRIX24.md, раздел «Фото объекта».
+
+   Конфиг можно переопределить снаружи страницы, не пересобирая сайт:
+     window.TN_BITRIX = { mode: 'proxy', proxy: '/api/bitrix24/webhook.php' };
+   (объект читается в момент отправки).
+   ============================================================================ */
+if (!window.TN) return;
+
+window.TN.bitrix = (function () {
+  'use strict';
+
+  var CONFIG = {
+    mode: 'off',
+    proxy: '',
+    webhook: '',
+    sourceId: 'WEB',
+    sourceDescription: 'Сайт «Технадзор» — форма заявки',
+    assignedById: 0,
+    requestTimeout: 20000,
+    utmTtlDays: 90
+  };
+
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var STORE = 'tn_utm_v1';
+
+  function own(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  /* действующий конфиг: DEFAULTS + необязательный window.TN_BITRIX */
+  function cfg() {
+    var out = {};
+    var key;
+    for (key in CONFIG) {
+      if (own(CONFIG, key)) out[key] = CONFIG[key];
+    }
+
+    var ext = window.TN_BITRIX;
+    if (ext && typeof ext === 'object') {
+      for (key in ext) {
+        if (own(ext, key) && own(out, key)) out[key] = ext[key];
+      }
+    }
+
+    out.mode = String(out.mode || 'off').toLowerCase();
+    out.assignedById = parseInt(out.assignedById, 10) || 0;
+    out.requestTimeout = parseInt(out.requestTimeout, 10) || 20000;
+    if (out.mode === 'proxy' && !out.proxy) out.mode = 'off';
+    if (out.mode === 'webhook' && !out.webhook) out.mode = 'off';
+    return out;
+  }
+
+  function mkError(code, message) {
+    var err = new Error(message || code);
+    err.code = code;
+    return err;
+  }
+
+  function text(value, max) {
+    var s = String(value === undefined || value === null ? '' : value)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return max && s.length > max ? s.slice(0, max) : s;
+  }
+
+  function names(list) {
+    var out = [];
+    if (!list || !list.length) return out;
+    for (var i = 0; i < list.length && out.length < 10; i++) {
+      var n = text(list[i] && list[i].name ? list[i].name : list[i], 200);
+      if (n) out.push(n);
+    }
+    return out;
+  }
+
+  /* ==========================================================================
+     UTM: из адреса страницы, иначе — сохранённые при первом заходе
+     ========================================================================== */
+  function fromQuery() {
+    var search = String(window.location.search || '');
+    if (!search) return null;
+
+    var out = {};
+    var found = false;
+    var pairs = search.replace(/^\?/, '').split('&');
+
+    for (var i = 0; i < pairs.length; i++) {
+      var eq = pairs[i].indexOf('=');
+      if (eq < 0) continue;
+
+      var k, v;
+      try {
+        k = decodeURIComponent(pairs[i].slice(0, eq).replace(/\+/g, ' '));
+        v = decodeURIComponent(pairs[i].slice(eq + 1).replace(/\+/g, ' '));
+      } catch (err) {
+        continue;
+      }
+
+      if (UTM_KEYS.indexOf(k) >= 0 && v) {
+        out[k] = v.slice(0, 200);
+        found = true;
+      }
+    }
+
+    return found ? out : null;
+  }
+
+  function readStored() {
+    try {
+      var raw = window.localStorage.getItem(STORE);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      var ts = obj && obj.ts ? Number(obj.ts) : 0;
+      if (!ts || (Date.now() - ts) > (CONFIG.utmTtlDays * 864e5)) return null;
+      return obj.v && typeof obj.v === 'object' ? obj.v : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writeStored(value) {
+    try {
+      window.localStorage.setItem(STORE, JSON.stringify({ v: value, ts: Date.now() }));
+    } catch (err) {
+      /* приватный режим / запрет хранилища — просто не запоминаем */
+    }
+  }
+
+  function utm() {
+    var fresh = fromQuery();
+    if (fresh) {
+      writeStored(fresh);
+      return fresh;
+    }
+    var saved = readStored();
+    return saved || {};
+  }
+
+  /* ==========================================================================
+     Тело заявки: одинаковое для прокси и для вебхука
+     ========================================================================== */
+  function payload(lead) {
+    lead = lead || {};
+    return {
+      name: text(lead.name, 120),
+      phone: text(lead.phone, 20),
+      phoneDisplay: text(lead.phoneDisplay, 32),
+      email: text(lead.email, 120),
+      address: text(lead.address, 300),
+      comment: text(lead.comment, 2000),
+      website: text(lead.website, 40),
+      consent: lead.consent === true,
+      files: names(lead.files),
+      region: text(lead.region, 120),
+      timezone: text(lead.timezone, 60),
+      page: text(lead.page || window.location.href, 500),
+      referrer: text(document.referrer, 500),
+      startedAt: text(lead.startedAt, 40),
+      utm: utm(),
+      ts: new Date().toISOString()
+    };
+  }
+
+  function comments(p) {
+    var lines = [];
+    var u = p.utm || {};
+
+    if (p.comment) lines.push('Комментарий клиента: ' + p.comment);
+    if (p.address) lines.push('Адрес объекта: ' + p.address);
+    if (p.region) lines.push(p.region);
+    if (p.timezone) lines.push('Часовой пояс: ' + p.timezone);
+
+    var utmLine = [];
+    for (var i = 0; i < UTM_KEYS.length; i++) {
+      if (u[UTM_KEYS[i]]) utmLine.push(UTM_KEYS[i] + '=' + u[UTM_KEYS[i]]);
+    }
+    if (utmLine.length) lines.push('UTM: ' + utmLine.join(', '));
+
+    if (p.referrer) lines.push('Откуда пришёл: ' + p.referrer);
+    if (p.page) lines.push('Страница: ' + p.page);
+    if (p.files && p.files.length) {
+      lines.push('Фото выбраны на сайте, не переданы: ' + p.files.join(', '));
+    }
+    lines.push('Отправлено: ' + p.ts);
+
+    return lines.join('\n');
+  }
+
+  function short(value, max) {
+    var s = text(value, max + 1);
+    return s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : s;
+  }
+
+  /* поля для crm.lead.add */
+  function fields(c, p) {
+    var f = {
+      TITLE: 'Заявка с сайта: ' + (p.name || 'без имени') +
+        (p.address ? ' — ' + short(p.address, 60) : ''),
+      NAME: p.name || '',
+      SOURCE_ID: c.sourceId || 'WEB',
+      SOURCE_DESCRIPTION: c.sourceDescription || 'Форма заявки на сайте',
+      OPENED: 'Y',
+      COMMENTS: comments(p)
+    };
+
+    if (p.phone) f.PHONE = [{ VALUE: p.phone, VALUE_TYPE: 'WORK' }];
+    if (p.email) f.EMAIL = [{ VALUE: p.email, VALUE_TYPE: 'WORK' }];
+    if (p.address) f.ADDRESS = p.address;
+
+    var u = p.utm || {};
+    if (u.utm_source) f.UTM_SOURCE = u.utm_source;
+    if (u.utm_medium) f.UTM_MEDIUM = u.utm_medium;
+    if (u.utm_campaign) f.UTM_CAMPAIGN = u.utm_campaign;
+    if (u.utm_term) f.UTM_TERM = u.utm_term;
+    if (u.utm_content) f.UTM_CONTENT = u.utm_content;
+
+    if (c.assignedById > 0) f.ASSIGNED_BY_ID = c.assignedById;
+
+    return f;
+  }
+
+  /* ==========================================================================
+     POST с таймаутом и разбором ответа
+     ========================================================================== */
+  function post(url, body, headers, timeoutMs) {
+    if (typeof window.fetch !== 'function') {
+      return Promise.reject(mkError('NO_FETCH', 'Браузер не поддерживает fetch.'));
+    }
+
+    var opts = {
+      method: 'POST',
+      body: body,
+      headers: headers || {},
+      credentials: 'omit',
+      mode: 'cors',
+      cache: 'no-store'
+    };
+
+    var ctrl = null;
+    var timer = 0;
+
+    if (typeof window.AbortController === 'function') {
+      ctrl = new window.AbortController();
+      opts.signal = ctrl.signal;
+      timer = window.setTimeout(function () {
+        try { ctrl.abort(); } catch (err) {}
+      }, timeoutMs || 20000);
+    }
+
+    return window.fetch(url, opts).then(function (res) {
+      if (timer) window.clearTimeout(timer);
+
+      return res.text().then(function (raw) {
+        var data = null;
+        try {
+          data = raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          data = null;
+        }
+
+        if (!res.ok) {
+          var msg = (data && (data.error_description || data.error || data.message)) || ('HTTP ' + res.status);
+          throw mkError('HTTP_' + res.status, msg);
+        }
+        return data;
+      });
+    }).catch(function (err) {
+      if (timer) window.clearTimeout(timer);
+      if (err && err.code) throw err;
+
+      var reason = (err && err.name === 'AbortError')
+        ? 'Сервер не ответил за ' + Math.round((timeoutMs || 20000) / 1000) + ' с.'
+        : 'Сеть недоступна или запрос заблокирован (CORS).';
+      throw mkError('NETWORK', reason);
+    });
+  }
+
+  /* ---------- режим proxy: всё делает серверный прокси ---------- */
+  function viaProxy(c, p) {
+    return post(
+      c.proxy,
+      JSON.stringify({ lead: p }),
+      { 'content-type': 'application/json;charset=UTF-8' },
+      c.requestTimeout
+    ).then(function (data) {
+      if (!data || data.ok !== true) {
+        throw mkError('PROXY_FAIL', (data && (data.error || data.message)) || 'Сервер не принял заявку.');
+      }
+      return { mode: 'proxy', id: data.id || 0 };
+    });
+  }
+
+  /* ---------- режим webhook: прямой вызов REST Bitrix24 ---------- */
+  function webhookUrl(c) {
+    var url = String(c.webhook || '');
+    if (/\.json(\?|$)/i.test(url)) return url;
+    return url.replace(/\/+$/, '') + '/crm.lead.add.json';
+  }
+
+  function viaWebhook(c, p) {
+    var body = JSON.stringify({ fields: fields(c, p) });
+
+    /* text/plain — «простой» запрос без предварительного OPTIONS:
+       так он не упирается в CORS-предпроверку. Bitrix24 читает JSON из тела. */
+    return post(
+      webhookUrl(c),
+      body,
+      { 'content-type': 'text/plain;charset=UTF-8' },
+      c.requestTimeout
+    ).then(function (data) {
+      if (data && data.error) {
+        throw mkError('BITRIX_ERROR', data.error_description || String(data.error));
+      }
+      if (!data || data.result === undefined || data.result === null) {
+        throw mkError('BITRIX_EMPTY', 'Bitrix24 не вернул номер лида. Проверьте вебхук и право «CRM».');
+      }
+      return { mode: 'webhook', id: data.result };
+    });
+  }
+
+  /* ==========================================================================
+     Публичный интерфейс
+     ========================================================================== */
+  function send(lead) {
+    var c = cfg();
+
+    if (c.mode === 'off') {
+      return Promise.reject(mkError('BITRIX_OFF',
+        'Приём заявок не настроен: включите mode в site/src/js/bitrix.js.'));
+    }
+
+    var p = payload(lead);
+    window.__TN_BITRIX_LAST = { mode: c.mode, payload: p };
+
+    if (p.website) {
+      return Promise.reject(mkError('BITRIX_SPAM', 'Заявка отфильтрована как спам.'));
+    }
+    if (!p.phone) {
+      return Promise.reject(mkError('BITRIX_NO_PHONE', 'Нет телефона — заявку некуда отправить.'));
+    }
+
+    var request = c.mode === 'webhook' ? viaWebhook(c, p) : viaProxy(c, p);
+
+    return request.then(function (res) {
+      window.__TN_BITRIX_LAST.result = res;
+      return res;
+    }, function (err) {
+      window.__TN_BITRIX_LAST.error = String((err && err.message) || err);
+      throw err;
+    });
+  }
+
+  return {
+    version: '1.0',
+    config: cfg,
+    enabled: function () { return cfg().mode !== 'off'; },
+    utm: utm,
+    send: send
+  };
+}());
+}());
+
 /* ============ form.js ============ */
 ;(function(){
 'use strict';
@@ -4746,31 +5184,35 @@ if (houseFig) {
    автоопределение региона по часовому поясу. Плюс появление строк тарифов.
    Владелец: conversion.
 
-   КОНТРАКТ ОТПРАВКИ (куда подключать почту / Telegram)
+   КОНТРАКТ ОТПРАВКИ
    ---------------------------------------------------------------------------
-   Сейчас сетевых запросов НЕТ вообще: заявка проверяется, собирается в объект
-   и складывается в window.__TN_LEAD (плюс история — window.__TN_LEADS).
+   Доставку заявки делает отдельный модуль bitrix.js (window.TN.bitrix):
+     • mode: 'proxy'   — POST на серверный прокси (deploy/bitrix24/), рекомендуется;
+     • mode: 'webhook' — прямой crm.lead.add в Bitrix24, только для проверки;
+     • mode: 'off'     — сеть не трогаем: заявка проверяется, собирается в объект
+                         и складывается в window.__TN_LEAD (плюс история —
+                         window.__TN_LEADS). Так сайт работает сразу после сборки.
+   Здесь остаются только интерфейс, проверка полей и обратная связь «успех/ошибка».
 
    Объект заявки:
      {
        name:         "Иван",                 // trim
        phone:        "+78430000000",         // нормализация: +7 и 10 цифр
        phoneDisplay: "+7 (843) 000-00-00",   // как в поле ввода
+       email:        "ivan@mail.ru",         // необязательное, trim
        address:      "Казань, ул. ...",      // trim
+       comment:      "Этап: кровля",         // необязательное, trim
+       website:      "",                     // ловушка для ботов, должно быть пусто
        region:       "Регион определён: Казань (МСК)",
        timezone:     "Europe/Moscow",        // Intl, без сети и без IP
        files:        [{name, size, type}],   // только метаданные, без чтения
        consent:      true,
        page:         location.href,
+       startedAt:    "2026-01-01T10:00:00.000Z", // когда открыли страницу
        createdAt:    "2026-01-01T10:00:00.000Z"
      }
 
-   Чтобы включить реальную отправку — заменить блок «локальный приём заявки»
-   в onSubmit() на один из вариантов, сохранив интерфейс «успех / ошибка»:
-     • свой эндпоинт:  POST /api/lead, JSON-тело — объект lead ниже
-     • почта:          POST на сервис форм (Formspree / Getform) с тем же JSON
-     • Telegram:       POST на СВОЙ прокси → api.telegram.org/bot<TOKEN>/sendMessage
-                       (токен только на сервере, никогда в этом файле)
+   Поля Bitrix24, UTM-метки и настройки — в шапке bitrix.js и в docs/BITRIX24.md.
    Никаких сторонних библиотек и ключей в клиентском коде.
    ============================================================================ */
 if (!window.TN) return;
@@ -4790,6 +5232,9 @@ TN.ready(function () {
   var nameEl = document.getElementById('lead-name');
   var phoneEl = document.getElementById('lead-phone');
   var addrEl = document.getElementById('lead-address');
+  var emailEl = document.getElementById('lead-email');
+  var commentEl = document.getElementById('lead-comment');
+  var hpEl = document.getElementById('lead-website');
   var consentEl = document.getElementById('lead-consent');
   var fileInput = document.getElementById('lead-photo');
   var dropzone = document.getElementById('dropzone');
@@ -4802,6 +5247,7 @@ TN.ready(function () {
 
   var sending = false;
   var sent = false;
+  var startedAt = new Date().toISOString();
 
   /* ==========================================================================
      Регион: только Intl.DateTimeFormat().resolvedOptions().timeZone.
@@ -4961,6 +5407,22 @@ TN.ready(function () {
     return true;
   }
 
+  /* E-mail необязателен: проверяем, только если его начали вводить. */
+  function validateEmail() {
+    if (!emailEl) return true;
+    var v = (emailEl.value || '').trim();
+    if (!v) {
+      clearErr('email');
+      return true;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-zА-Яа-я]{2,}$/.test(v)) {
+      setErr('email', 'Похоже на опечатку в адресе почты.');
+      return false;
+    }
+    clearErr('email');
+    return true;
+  }
+
   function validateConsent() {
     if (!consentEl.checked) {
       setErr('consent', 'Без согласия отправить нельзя.');
@@ -4975,8 +5437,9 @@ TN.ready(function () {
     var a = validateName();
     var b = validatePhone();
     var c = validateAddress();
-    var d = validateConsent();
-    return a && b && c && d;
+    var d = validateEmail();
+    var e = validateConsent();
+    return a && b && c && d && e;
   }
 
   /* ==========================================================================
@@ -5138,6 +5601,17 @@ TN.ready(function () {
     if ((addrEl.value || '').trim()) validateAddress();
   });
 
+  if (emailEl) {
+    emailEl.addEventListener('input', function () {
+      var v = (emailEl.value || '').trim();
+      if (!v || /^[^\s@]+@[^\s@]+\.[A-Za-zА-Яа-я]{2,}$/.test(v)) clearErr('email');
+    });
+
+    emailEl.addEventListener('blur', function () {
+      if ((emailEl.value || '').trim()) validateEmail();
+    });
+  }
+
   consentEl.addEventListener('change', function () {
     if (consentEl.checked) clearErr('consent');
   });
@@ -5151,7 +5625,10 @@ TN.ready(function () {
       name: (nameEl.value || '').trim(),
       phone: nat ? '7' + nat : '',
       phoneDisplay: fmtPhone(nat),
+      email: (emailEl && emailEl.value ? emailEl.value : '').trim(),
       address: (addrEl.value || '').trim(),
+      comment: (commentEl && commentEl.value ? commentEl.value : '').trim(),
+      website: (hpEl && hpEl.value ? hpEl.value : '').trim(),
       region: currentRegion.region,
       timezone: currentRegion.tz,
       files: picked.map(function (p) {
@@ -5159,6 +5636,7 @@ TN.ready(function () {
       }),
       consent: !!consentEl.checked,
       page: window.location.href,
+      startedAt: startedAt,
       createdAt: new Date().toISOString()
     };
   }
@@ -5179,7 +5657,8 @@ TN.ready(function () {
   }
 
   /* ==========================================================================
-     Отправка (локальная) и панель успеха
+     Отправка: Bitrix24 через TN.bitrix, если интеграция включена;
+     иначе — локальный приём (сеть не трогаем, как было).
      ========================================================================== */
   function showSuccess() {
     form.hidden = true;
@@ -5189,10 +5668,52 @@ TN.ready(function () {
     }
   }
 
+  function setStatus(message, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = message || '';
+    statusEl.classList.toggle('is-error', !!isError);
+  }
+
+  function lockForm(on) {
+    form.classList.toggle('is-sending', on);
+    if (on) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+
+    if (submitBtn) {
+      submitBtn.disabled = !!on;
+      submitBtn.setAttribute('aria-disabled', on ? 'true' : 'false');
+    }
+  }
+
+  /* без настроенного приёма заявка всё равно принимается локально */
+  function localAccept() {
+    return new Promise(function (resolve) {
+      window.setTimeout(function () {
+        resolve({ mode: 'local', id: 0 });
+      }, 700);
+    });
+  }
+
+  function deliver(lead) {
+    var b24 = window.TN && window.TN.bitrix;
+    if (b24 && typeof b24.send === 'function' && b24.enabled()) {
+      return b24.send(lead);
+    }
+    return localAccept();
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
     if (sending || sent) return;
+
+    /* ловушка для ботов: поле скрыто, человек его не заполнит */
+    if (hpEl && hpEl.value) {
+      sending = true;
+      sent = true;
+      showSuccess();
+      return;
+    }
 
     if (!validateAll()) {
       if (statusEl) {
@@ -5211,26 +5732,36 @@ TN.ready(function () {
     window.__TN_LEADS = window.__TN_LEADS || [];
     window.__TN_LEADS.push(lead);
 
-    /* ---------- локальный приём заявки: сетевых запросов нет ---------- */
     sending = true;
-    if (statusEl) {
-      statusEl.textContent = 'Отправляем заявку…';
-      statusEl.classList.remove('is-error');
-    }
-    form.classList.add('is-sending');
-    form.setAttribute('aria-busy', 'true');
-    submitBtn.disabled = true;
-    submitBtn.setAttribute('aria-disabled', 'true');
+    lockForm(true);
+    setStatus('Отправляем заявку…', false);
 
-    window.setTimeout(function () {
+    var request;
+    try {
+      request = deliver(lead);
+    } catch (err) {
+      request = Promise.reject(err);
+    }
+
+    request.then(function (result) {
       sending = false;
       sent = true;
-      form.classList.remove('is-sending');
-      form.removeAttribute('aria-busy');
-      if (statusEl) statusEl.textContent = '';
+      lockForm(false);
+      setStatus('');
+      window.__TN_LEAD_RESULT = result;
       showSuccess();
-    }, 900);
-    /* ---------- конец локального приёма ---------- */
+    }).catch(function (err) {
+      sending = false;
+      lockForm(false);
+
+      var reason = (err && err.message) ? err.message : 'Сеть недоступна.';
+      if (window.console && window.console.warn) {
+        window.console.warn('[TN] заявка не ушла:', reason, err);
+      }
+
+      setStatus('Не удалось отправить. Проверьте связь или позвоните: +7 843 000-00-00.', true);
+      if (submitBtn) submitBtn.focus();
+    });
   });
 
   /* сброс возможной браузерной подсветки при повторном вводе */
