@@ -693,6 +693,15 @@
 .hdr__menu-meta { font-size: 12px; letter-spacing: .06em; color: var(--muted); }
 body.is-locked { overflow: hidden; }
 
+/* Пока открыто мобильное меню, шапка держит светлую плашку: она лежит ПОВЕРХ
+   оверлея (z 120 > 110), иначе пункты меню просвечивали бы под логотипом. */
+body.is-locked .hdr {
+  background: rgba(241, 240, 238, .94);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
+  border-bottom-color: var(--line);
+}
+
 /* ==================================================================
    15. ПЕРВЫЙ ЭКРАН: .hero
    Двухцветный H1 слева, мелкий абзац и кнопка справа, ниже —
@@ -743,7 +752,6 @@ body.is-locked { overflow: hidden; }
   text-wrap: pretty;
 }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero__badge { margin-top: var(--sp-2); }
 
 /* крупный визуал на кремовой подложке */
 .hero__visual {

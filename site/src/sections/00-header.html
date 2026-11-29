@@ -30,23 +30,26 @@
       </button>
     </div>
   </div>
+</header>
 
-  <div class="hdr__menu" id="hdr-menu" data-menu aria-hidden="true">
-    <div class="shell hdr__menu-in">
-      <nav aria-label="Меню разделов">
-        <ul class="hdr__menu-list">
-          <li><a href="#house"><span class="hdr__menu-num">01</span><span>Надзор</span></a></li>
-          <li><a href="#process"><span class="hdr__menu-num">02</span><span>Как работаем</span></a></li>
-          <li><a href="#cases"><span class="hdr__menu-num">03</span><span>Кейсы</span></a></li>
-          <li><a href="#pricing"><span class="hdr__menu-num">04</span><span>Тарифы</span></a></li>
-          <li><a href="#faq"><span class="hdr__menu-num">05</span><span>Вопросы</span></a></li>
-        </ul>
-      </nav>
-      <div class="hdr__menu-foot">
-        <a class="hdr__menu-tel" href="tel:+78430000000">+7 843 000-00-00</a>
-        <a class="btn btn--acid" href="#contact"><span>Бесплатный выезд</span></a>
-        <span class="hdr__menu-meta">Независимый технический надзор · Казань</span>
-      </div>
+<!-- Меню лежит ВНЕ <header> намеренно: у .hdr.is-scrolled есть backdrop-filter,
+     а он делает шапку containing block'ом для position:fixed. Внутри шапки
+     оверлей меню схлопывался бы до её высоты (68px) и не закрывал экран. -->
+<div class="hdr__menu" id="hdr-menu" data-menu aria-hidden="true">
+  <div class="shell hdr__menu-in">
+    <nav aria-label="Меню разделов">
+      <ul class="hdr__menu-list">
+        <li><a href="#house"><span class="hdr__menu-num">01</span><span>Надзор</span></a></li>
+        <li><a href="#process"><span class="hdr__menu-num">02</span><span>Как работаем</span></a></li>
+        <li><a href="#cases"><span class="hdr__menu-num">03</span><span>Кейсы</span></a></li>
+        <li><a href="#pricing"><span class="hdr__menu-num">04</span><span>Тарифы</span></a></li>
+        <li><a href="#faq"><span class="hdr__menu-num">05</span><span>Вопросы</span></a></li>
+      </ul>
+    </nav>
+    <div class="hdr__menu-foot">
+      <a class="hdr__menu-tel" href="tel:+78430000000">+7 843 000-00-00</a>
+      <a class="btn btn--acid" href="#contact"><span>Бесплатный выезд</span></a>
+      <span class="hdr__menu-meta">Независимый технический надзор · Казань</span>
     </div>
   </div>
-</header>
+</div>

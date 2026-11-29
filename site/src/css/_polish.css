@@ -19,8 +19,7 @@
   .proc__step,
   .guar__row,
   .roles__item,
-  .why__list li,
-  .eng__row { border-bottom-width: .75px; }
+  .why__list li { border-bottom-width: .75px; }
 }
 
 /* печать: навигация и липкая шапка не нужны, ссылки — с адресом */

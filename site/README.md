@@ -44,12 +44,12 @@ site/
 ├── assets/                 ← копия src/assets, её делает build.mjs
 └── src/
     ├── shell.html          ← каркас документа
-    ├── sections/           ← 15 фрагментов страницы, склеиваются по имени
+    ├── sections/           ← 14 фрагментов страницы, склеиваются по имени
     │   ├── 00-header.html      01-hero.html       01b-manifesto.html
     │   ├── 02-house.html       03-advantages.html 04-not-us.html
     │   ├── 05-process.html     06-cases.html      07-pricing.html
-    │   ├── 08-engineer.html    09-why.html        10-guarantees.html
-    │   ├── 11-faq.html         12-form.html       13-footer.html
+    │   ├── 09-why.html         10-guarantees.html 11-faq.html
+    │   ├── 12-form.html        13-footer.html
     ├── css/                ← _tokens, _base, _components, house, blocks,
     │                          trust, conversion, _skin, _polish, hero-plate
     ├── js/                 ← _core (утилиты TN), header, misc, house,
@@ -80,8 +80,6 @@ site/
 | Название компании / логотип | `00-header.html` (`.hdr__logo-txt`), `13-footer.html` (`.ftr__logo`) | логотип SVG или лого-текст с реальным названием |
 | Телефон | `00-header.html`, `12-form.html`, `13-footer.html` (`tel:+78430000000`, `+7 843 000-00-00`) | реальный номер |
 | Telegram / e-mail | `13-footer.html` | реальные контакты |
-| Фото инженера | `08-engineer.html` (рамка-плейсхолдер) | фото 3:4, ≥ 1200px |
-| Имя, регалии, «за кем проверял» | `08-engineer.html` | реальные данные |
 | Отзывы и сертификаты | `13-footer.html` | 3 отзыва + 2 документа |
 | ИП / ОГРНИП / страховка | `13-footer.html` | реквизиты |
 | Политика конфиденциальности | ссылки в `12-form.html`, `13-footer.html` | страница/PDF |

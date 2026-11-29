@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A2B'/%3E%3Cpath d='M9 22V13l7-4 7 4v9' fill='none' stroke='%23F1F0EE' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<!-- build: 2026-11-28 19:11 UTC -->
+<!-- build: 2026-11-29 15:04 UTC -->
 <style>
 /* ============ _tokens.css ============ */
 /* Токены дизайн-системы. Источник истины — ../../ДИЗАЙН-КОНТРАКТ.md
@@ -979,6 +979,15 @@ input, textarea, select { font: inherit; color: inherit; }
 .hdr__menu-meta { font-size: 12px; letter-spacing: .06em; color: var(--muted); }
 body.is-locked { overflow: hidden; }
 
+/* Пока открыто мобильное меню, шапка держит светлую плашку: она лежит ПОВЕРХ
+   оверлея (z 120 > 110), иначе пункты меню просвечивали бы под логотипом. */
+body.is-locked .hdr {
+  background: rgba(241, 240, 238, .94);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
+  border-bottom-color: var(--line);
+}
+
 /* ==================================================================
    15. ПЕРВЫЙ ЭКРАН: .hero
    Двухцветный H1 слева, мелкий абзац и кнопка справа, ниже —
@@ -1029,7 +1038,6 @@ body.is-locked { overflow: hidden; }
   text-wrap: pretty;
 }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero__badge { margin-top: var(--sp-2); }
 
 /* крупный визуал на кремовой подложке */
 .hero__visual {
@@ -1477,24 +1485,6 @@ body.is-locked { overflow: hidden; }
 }
 .roles__item--ok .roles__name { color: var(--green); }
 .roles__item--ok .roles__why { color: rgba(26, 26, 26, .72); }
-.roles__mark {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--green);
-  border: 1px solid rgba(30, 58, 43, .28);
-  border-radius: var(--r-pill);
-  padding: 6px 12px;
-}
-.roles__final {
-  margin-top: clamp(28px, 3.6vw, 44px);
-  max-width: 56ch;
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--muted);
-}
-.roles__final strong { color: var(--ink); font-weight: 500; }
 
 /* ==================================================================
    05 · ПРОЦЕСС
@@ -1768,103 +1758,13 @@ body.is-locked { overflow: hidden; }
   .price__row--head { display: none; }
   .price__foot { flex-direction: column; align-items: stretch; }
   .price__foot .btn { width: 100%; }
-  .roles__mark { display: none; }
 }
 
 /* ============ trust.css ============ */
 /* ==========================================================================
-   trust.css — секции 08–11: инженер, «почему мы», гарантии, вопросы.
+   trust.css — секции 09–11: «почему мы», гарантии, вопросы.
    Стиль 2026: воздух, волоски, крупная спокойная типографика.
    ========================================================================== */
-
-/* ==================================================================
-   08 · ИНЖЕНЕР
-   ================================================================== */
-.eng__grid {
-  display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
-  gap: clamp(24px, 4vw, 72px);
-  align-items: start;
-}
-.eng__figure { margin: 0; }
-.eng__photo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  aspect-ratio: 4 / 5;
-  padding: 24px;
-  border-radius: var(--r);
-  background: var(--cream);
-  text-align: center;
-}
-.eng__photo-cap { font-size: 13px; color: var(--muted); }
-.eng__photo-sub {
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: .8;
-}
-.eng__body { padding-top: clamp(0px, 1vw, 12px); }
-.eng__body .section-title { margin-top: 12px; }
-
-.eng__pass {
-  margin: clamp(22px, 3vw, 34px) 0 0;
-  border-top: 1px solid var(--line);
-}
-.eng__row {
-  display: grid;
-  grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
-  gap: 6px 20px;
-  align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-}
-.eng__row dt {
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.eng__row dd { margin: 0; font-size: 15.5px; }
-.eng__name { font-weight: 500; }
-
-.eng__cv { margin-top: clamp(22px, 2.6vw, 30px); }
-.eng__cv-head {
-  margin-bottom: 10px;
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.eng__cv-list li {
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  font-size: 13.5px;
-  color: var(--muted);
-}
-.eng__cv-list li:last-child { border-bottom: 1px solid var(--line); }
-
-.eng__quote {
-  margin: clamp(26px, 3vw, 36px) 0 0;
-  padding-left: clamp(16px, 2vw, 24px);
-  border-left: 2px solid var(--green);
-}
-.eng__quote p {
-  font-size: clamp(18px, 1.8vw, 23px);
-  line-height: 1.45;
-  letter-spacing: -.015em;
-}
-.eng__quote cite {
-  display: block;
-  margin-top: 14px;
-  font-style: normal;
-  font-size: 12.5px;
-  color: var(--muted);
-}
 
 /* ==================================================================
    09 · ПОЧЕМУ МЫ / ЧТО ВЫ ПОЛУЧАЕТЕ
@@ -2110,15 +2010,12 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- адаптив ---------- */
 @media (max-width: 899px) {
-  .eng__grid { grid-template-columns: 1fr; gap: 28px; }
-  .eng__photo { aspect-ratio: 4 / 3; }
   .why__grid { grid-template-columns: 1fr; gap: 36px; }
   .faq__head { grid-template-columns: 1fr; align-items: start; }
   .guar__row { grid-template-columns: 30px minmax(0, 1fr); }
   .guar__d { grid-column: 2 / -1; }
 }
 @media (max-width: 599px) {
-  .eng__row { grid-template-columns: 1fr; gap: 4px; }
   .faq__q { grid-template-columns: 24px minmax(0, 1fr) 30px; }
   .faq__a-in { padding-left: 34px; }
 }
@@ -2675,8 +2572,7 @@ body.is-locked { overflow: hidden; }
   .proc__step,
   .guar__row,
   .roles__item,
-  .why__list li,
-  .eng__row { border-bottom-width: .75px; }
+  .why__list li { border-bottom-width: .75px; }
 }
 
 /* печать: навигация и липкая шапка не нужны, ссылки — с адресом */
@@ -2953,26 +2849,29 @@ body.is-locked { overflow: hidden; }
       </button>
     </div>
   </div>
+</header>
 
-  <div class="hdr__menu" id="hdr-menu" data-menu aria-hidden="true">
-    <div class="shell hdr__menu-in">
-      <nav aria-label="Меню разделов">
-        <ul class="hdr__menu-list">
-          <li><a href="#house"><span class="hdr__menu-num">01</span><span>Надзор</span></a></li>
-          <li><a href="#process"><span class="hdr__menu-num">02</span><span>Как работаем</span></a></li>
-          <li><a href="#cases"><span class="hdr__menu-num">03</span><span>Кейсы</span></a></li>
-          <li><a href="#pricing"><span class="hdr__menu-num">04</span><span>Тарифы</span></a></li>
-          <li><a href="#faq"><span class="hdr__menu-num">05</span><span>Вопросы</span></a></li>
-        </ul>
-      </nav>
-      <div class="hdr__menu-foot">
-        <a class="hdr__menu-tel" href="tel:+78430000000">+7 843 000-00-00</a>
-        <a class="btn btn--acid" href="#contact"><span>Бесплатный выезд</span></a>
-        <span class="hdr__menu-meta">Независимый технический надзор · Казань</span>
-      </div>
+<!-- Меню лежит ВНЕ <header> намеренно: у .hdr.is-scrolled есть backdrop-filter,
+     а он делает шапку containing block'ом для position:fixed. Внутри шапки
+     оверлей меню схлопывался бы до её высоты (68px) и не закрывал экран. -->
+<div class="hdr__menu" id="hdr-menu" data-menu aria-hidden="true">
+  <div class="shell hdr__menu-in">
+    <nav aria-label="Меню разделов">
+      <ul class="hdr__menu-list">
+        <li><a href="#house"><span class="hdr__menu-num">01</span><span>Надзор</span></a></li>
+        <li><a href="#process"><span class="hdr__menu-num">02</span><span>Как работаем</span></a></li>
+        <li><a href="#cases"><span class="hdr__menu-num">03</span><span>Кейсы</span></a></li>
+        <li><a href="#pricing"><span class="hdr__menu-num">04</span><span>Тарифы</span></a></li>
+        <li><a href="#faq"><span class="hdr__menu-num">05</span><span>Вопросы</span></a></li>
+      </ul>
+    </nav>
+    <div class="hdr__menu-foot">
+      <a class="hdr__menu-tel" href="tel:+78430000000">+7 843 000-00-00</a>
+      <a class="btn btn--acid" href="#contact"><span>Бесплатный выезд</span></a>
+      <span class="hdr__menu-meta">Независимый технический надзор · Казань</span>
     </div>
   </div>
-</header>
+</div>
 
 <!-- ============ 01-hero.html ============ -->
 <!-- 01 · ПЕРВЫЙ ЭКРАН. Двухцветный H1 в две строки, справа мелкий абзац
@@ -2995,10 +2894,6 @@ body.is-locked { overflow: hidden; }
         <p class="hero__lead">Смотрим то, что скроется под отделкой: узлы, геометрию, нормы. Каждый вывод — со ссылкой на СП.</p>
         <div class="hero__cta">
           <a class="btn btn--acid" href="#contact">Бесплатный выезд</a>
-        </div>
-        <div class="badge hero__badge">
-          <span>Первый выезд — бесплатно</span>
-          <span class="badge__note">осмотр в течение 24 часов</span>
         </div>
       </div>
     </div>
@@ -3384,7 +3279,6 @@ body.is-locked { overflow: hidden; }
       </li>
       <li class="cards__item">
         <p class="cards__t">Первый выезд — бесплатно</p>
-        <p class="cards__d">Сначала смотрите, как мы работаем. Платите, если понравилось.</p>
       </li>
     </ul>
   </div>
@@ -3400,7 +3294,6 @@ body.is-locked { overflow: hidden; }
       <h2 class="section-title" id="nu-h">
         <span class="tw"><span>У каждого в стройке</span> <span class="gray">свой интерес.</span></span>
       </h2>
-      <p class="section-lead">Наш совпадает с вашим — поэтому в отчёте только то, что есть на объекте.</p>
     </header>
 
     <ul class="roles__list" data-stagger>
@@ -3423,11 +3316,8 @@ body.is-locked { overflow: hidden; }
         <span class="roles__n">04</span>
         <span class="roles__name">Технадзор</span>
         <span class="roles__why">Нанят вами. Отвечает перед вами.</span>
-        <span class="roles__mark">принято</span>
       </li>
     </ul>
-
-    <p class="roles__final">Отчёт оплачиваете вы — поэтому в нём только то, что есть на объекте. <strong>Каждая строка со ссылкой на норму.</strong></p>
   </div>
 </section>
 
@@ -3491,7 +3381,6 @@ body.is-locked { overflow: hidden; }
   <div class="shell">
     <header class="cases__head">
       <div>
-        <p class="label">Кейсы</p>
         <h2 class="section-title" id="cs-h">
           <span class="tw"><span>Поймали до закрытия —</span> <span class="gray">дом стоит.</span></span>
         </h2>
@@ -3758,55 +3647,12 @@ body.is-locked { overflow: hidden; }
   </div>
 </section>
 
-<!-- ============ 08-engineer.html ============ -->
-<!-- 08 · ИНЖЕНЕР. Портрет-рамка (осознанный плейсхолдер: заменится на фото
-     без смены разметки) и карточка инженера: реквизиты, объекты, цитата. -->
-<section id="engineer" class="section eng" aria-labelledby="eng-h">
-  <div class="shell eng__grid">
-
-    <figure class="eng__figure">
-      <div class="eng__photo" role="img" aria-label="Рамка для фотографии инженера, кадр три к четырём">
-        <span class="eng__photo-cap">Место для фото инженера</span>
-        <span class="eng__photo-sub">3:4 · 1200 × 1600 px</span>
-      </div>
-    </figure>
-
-    <div class="eng__body">
-      <p class="label">Инженер</p>
-      <h2 class="section-title" id="eng-h">
-        <span class="tw"><span>Проверяет человек,</span> <span class="gray">а не логотип.</span></span>
-      </h2>
-
-      <dl class="eng__pass">
-        <div class="eng__row"><dt>Имя</dt><dd class="eng__name">Имя Фамилия</dd></div>
-        <div class="eng__row"><dt>Профиль</dt><dd>Инженер-строитель, стаж — __ лет</dd></div>
-        <div class="eng__row"><dt>Страхование</dt><dd>Ответственность инженера застрахована</dd></div>
-      </dl>
-
-      <div class="eng__cv">
-        <p class="eng__cv-head">За кем я проверял</p>
-        <ul class="eng__cv-list">
-          <li>объект · город · год</li>
-          <li>объект · город · год</li>
-          <li>объект · город · год</li>
-        </ul>
-      </div>
-
-      <blockquote class="eng__quote">
-        <p>Я не обещаю, что всё будет идеально. Я обещаю, что вы узнаете правду до того, как заплатите за переделку.</p>
-        <cite>Имя Фамилия · инженер-строитель</cite>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 09-why.html ============ -->
 <!-- 09 · ПОЧЕМУ МЫ / ЧТО ВЫ ПОЛУЧАЕТЕ. Две колонки, восемь пунктов,
      волоски между строками. -->
 <section id="why" class="section why" aria-label="Почему именно мы и что вы получаете">
   <div class="shell why__grid">
     <div class="why__col">
-      <p class="label">Почему мы</p>
       <h2 class="why__t">Почему именно мы</h2>
       <ul class="why__list">
         <li><span>Независимость от подрядчиков</span><i>01</i></li>
@@ -3817,7 +3663,6 @@ body.is-locked { overflow: hidden; }
     </div>
 
     <div class="why__col">
-      <p class="label">Что вы получаете</p>
       <h2 class="why__t">Что вы получаете</h2>
       <ul class="why__list">
         <li><span>Профессиональный осмотр</span><i>05</i></li>
@@ -3836,10 +3681,7 @@ body.is-locked { overflow: hidden; }
 <section id="guarantees" class="section guar" aria-labelledby="guar-h">
   <div class="shell">
     <header class="guar__head">
-      <p class="label">Гарантии</p>
-      <h2 class="section-title" id="guar-h">
-        <span class="tw"><span>Риск берём</span> <span class="gray">на себя.</span></span>
-      </h2>
+      <h2 class="label" id="guar-h">Гарантии</h2>
     </header>
 
     <div class="guar__hook on-dark">
@@ -3848,15 +3690,14 @@ body.is-locked { overflow: hidden; }
         <p class="guar__zero">0 ₽<span>стоимость пробного выезда</span></p>
       </div>
       <p class="guar__mega">Первый выезд — бесплатно</p>
-      <p class="guar__sub">Сначала смотрите, как мы работаем. Платите, если понравилось.</p>
       <a class="btn btn--ghost guar__cta" href="#contact">Записаться на выезд</a>
     </div>
 
     <ul class="guar__list">
       <li class="guar__row">
         <span class="guar__n" aria-hidden="true">01</span>
-        <h3 class="guar__t">Легко разойдёмся</h3>
-        <p class="guar__d">Если после первого этапа что-то не понравится — расстаёмся без обязательств.</p>
+        <h3 class="guar__t">Проба перед доверием</h3>
+        <p class="guar__d">Первый этап показывает, как мы работаем. Дальше — только ваше решение.</p>
       </li>
       <li class="guar__row">
         <span class="guar__n" aria-hidden="true">02</span>
